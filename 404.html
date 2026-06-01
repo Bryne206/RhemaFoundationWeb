@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found — Rhema Foundation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2DA8FF;
+            --secondary: #0057C8;
+            --dark: #07101f;
+            --gradient: linear-gradient(135deg, #2DA8FF, #0057C8);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ================= BACKGROUND GLOW ================= */
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(45, 168, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 87, 200, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* ================= LOGO ================= */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 60px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+        }
+
+        .logo span {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* ================= 404 NUMBER ================= */
+
+        .error-number {
+            font-size: clamp(7rem, 20vw, 10rem);
+            font-weight: 800;
+            line-height: 1;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.75;
+            }
+        }
+
+        /* ================= DIVIDER ================= */
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 4px;
+            margin: 0 auto 30px;
+        }
+
+        /* ================= TEXT ================= */
+
+        h1 {
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 15px 35px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(45, 168, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(45, 168, 255, 0.45);
+        }
+
+        .btn-secondary {
+            padding: 15px 35px;
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 40px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        /* ================= FLOATING DOTS ================= */
+
+        .dots {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .dot {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(45, 168, 255, 0.15);
+            animation: float linear infinite;
+        }
+
+        .dot:nth-child(1) {
+            width: 8px;
+            height: 8px;
+            left: 10%;
+            animation-duration: 8s;
+            animation-delay: 0s;
+        }
+
+        .dot:nth-child(2) {
+            width: 5px;
+            height: 5px;
+            left: 25%;
+            animation-duration: 11s;
+            animation-delay: 2s;
+        }
+
+        .dot:nth-child(3) {
+            width: 10px;
+            height: 10px;
+            left: 50%;
+            animation-duration: 9s;
+            animation-delay: 1s;
+        }
+
+        .dot:nth-child(4) {
+            width: 6px;
+            height: 6px;
+            left: 70%;
+            animation-duration: 13s;
+            animation-delay: 3s;
+        }
+
+        .dot:nth-child(5) {
+            width: 8px;
+            height: 8px;
+            left: 85%;
+            animation-duration: 10s;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 480px) {
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating dots -->
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+            <img src="assets/icons/rhemalogo.png" alt="Rhema Foundation">
+            <span>Rhema Foundation</span>
+        </a>
+
+        <!-- 404 -->
+        <div class="error-number">404</div>
+
+        <div class="divider"></div>
+
+        <h1>Page Not Found</h1>
+
+        <p>
+            The page you're looking for doesn't exist or may have been moved.
+            Let's get you back to where you can make a difference.
+        </p>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn-primary">Go Back Home</a>
+            <a href="index.html#contact" class="btn-secondary">Contact Us</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

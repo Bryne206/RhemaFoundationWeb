@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhema Foundation</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img loading="lazy" src="assets/icons/rhemalogo.png">Rhema Foundation
+      </div>
+
+      <!-- ADDED: id="nav-links" so the hamburger JS can find this list -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- ADDED: hamburger button (was in CSS but missing from HTML) -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">&#9776;</button>
+
+
+      <button class="primary-btn donate-btn" onclick="openDonateModal()">
+        Donate
+      </button>
+
+
+    </nav>
+  </header>
+
+
+  <!-- ================= HERO SECTION ================= -->
+
+  <section class="hero" id="home">
+
+    <!-- Background Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-content reveal">
+      <h1>Changing Lives Through Compassion</h1>
+
+      <p>
+        Rhema Foundation supports vulnerable communities through education,
+        healthcare, food support, and empowerment initiatives.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn" onclick="openDonateModal()">
+          Become A Donor
+        </button>
+        <button class="secondary-btn">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= ABOUT SECTION ================= -->
+
+  <section class="about section-padding" id="about">
+
+    <div class="about-container">
+
+      <!-- LEFT IMAGE -->
+      <div class="about-image reveal">
+        <img loading="lazy" src="assets/images/rhema1.jpg" alt="About Image">
+      </div>
+
+
+      <!-- RIGHT TEXT -->
+      <div class="about-text reveal">
+        <span class="section-tag">ABOUT US</span>
+
+        <h2>
+          We Believe Every Human Deserves Hope
+        </h2>
+
+        <p>
+          Rhema Foundation is a nonprofit organization dedicated to uplifting
+          underserved communities through impactful humanitarian programs.
+        </p>
+
+        <p>
+          Our mission is to empower children, support families, and create
+          opportunities for sustainable development.
+        </p>
+
+
+        <!-- STATS -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <h3>15K+</h3>
+            <p>Lives Impacted</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>120+</h3>
+            <p>Volunteers</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PROGRAMS SECTION ================= -->
+
+  <section class="programs section-padding" id="programs">
+
+    <div class="section-header reveal">
+      <span class="section-tag">OUR PROGRAMS</span>
+      <h2>What We Do</h2>
+
+      <p>
+        We focus on programs that improve lives and strengthen communities.
+      </p>
+    </div>
+
+
+    <!-- PROGRAM CARDS -->
+
+    <div class="program-grid">
+
+      <!-- CARD 1 -->
+      <div class="program-card reveal">
+        <img loading="lazy" src="assets/images/inclass.jpg" alt="Education">
+
+        <div class="card-content">
+          <h3>Education Support</h3>
+
+          <p>
+            Providing school supplies, scholarships, mentorship,
+            and educational assistance.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- CARD 2 -->
+      <div class="program-card reveal">
+        <img loading="lazy" src="assets/images/healthrhema.png" alt="Healthcare" style="width: 100%;">
+
+        <div class="card-content">
+          <h3>Healthcare Outreach</h3>
+
+          <p>
+            Medical support, community health campaigns,
+            and wellness education.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- CARD 3 -->
+      <div class="program-card reveal">
+        <img loading="lazy" src="assets/images/sharingfood.jpg" alt="Food Donation">
+
+        <div class="card-content">
+          <h3>Food Donation</h3>
+
+          <p>
+            Delivering meals and food packages to families
+            facing hardship.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- CARD 4 -->
+      <div class="program-card reveal">
+        <img loading="lazy" src="assets/images/rhemaskills.jpg" alt="Women Empowerment">
+
+        <div class="card-content">
+          <h3>Women Empowerment</h3>
+
+          <p>
+            Skills training and empowerment programs for women.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- CARD 5 -->
+      <div class="program-card reveal">
+        <img loading="lazy" src="assets/images/momandson.jpg" alt="Children Support">
+
+        <div class="card-content">
+          <h3>Child Welfare</h3>
+
+          <p>
+            Creating safe environments and opportunities for children.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- CARD 6 -->
+      <div class="program-card reveal">
+        <img loading="lazy" src="assets/images/boreholerhema.jpg" alt="Community Development">
+
+        <div class="card-content">
+          <h3>Community Development</h3>
+
+          <p>
+            Supporting sustainable projects that improve communities.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= IMPACT SECTION ================= -->
+
+  <section class="impact section-padding">
+
+    <div class="impact-grid">
+
+      <div class="impact-card reveal">
+        <h2 data-target="15">15+</h2>
+        <p>Communities Reached</p>
+      </div>
+
+      <div class="impact-card reveal">
+        <h2 data-target="300">300+</h2>
+        <p>Children Supported</p>
+      </div>
+
+      <div class="impact-card reveal">
+        <h2 data-target="50">50+</h2>
+        <p>Projects Completed</p>
+      </div>
+
+      <div class="impact-card reveal">
+        <h2 data-target="100" data-suffix="K+">10K+</h2>
+        <p>Meals Distributed</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= GALLERY SECTION ================= -->
+
+  <section class="gallery section-padding" id="gallery">
+
+    <div class="section-header reveal">
+      <span class="section-tag">GALLERY</span>
+      <h2>Moments That Matter</h2>
+    </div>
+
+
+
+    <div class="gallery-wrapper">
+
+      <div class="gallery-track" id="gallery-track">
+
+      </div>
+
+    </div>
+
+
+  </section>
+
+
+  <!-- ================= TESTIMONIALS ================= -->
+
+  <section class="testimonials section-padding">
+
+    <div class="section-header reveal">
+      <span class="section-tag">TESTIMONIALS</span>
+      <h2>What People Say</h2>
+    </div>
+
+    <!--
+      ADDED: skeleton cards show instantly while Supabase loads.
+      main.js fades these out and replaces them with real data.
+    -->
+    <div class="testimonial-grid" id="testimonials-container">
+
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-line" style="height:14px;width:90%;margin-bottom:10px;"></div>
+        <div class="skeleton skeleton-line" style="height:14px;width:75%;margin-bottom:10px;"></div>
+        <div class="skeleton skeleton-line" style="height:14px;width:60%;margin-bottom:24px;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="skeleton skeleton-avatar"></div>
+          <div style="flex:1;">
+            <div class="skeleton skeleton-line" style="height:13px;width:50%;margin-bottom:8px;"></div>
+            <div class="skeleton skeleton-line" style="height:12px;width:35%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-line" style="height:14px;width:85%;margin-bottom:10px;"></div>
+        <div class="skeleton skeleton-line" style="height:14px;width:70%;margin-bottom:10px;"></div>
+        <div class="skeleton skeleton-line" style="height:14px;width:80%;margin-bottom:24px;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="skeleton skeleton-avatar"></div>
+          <div style="flex:1;">
+            <div class="skeleton skeleton-line" style="height:13px;width:45%;margin-bottom:8px;"></div>
+            <div class="skeleton skeleton-line" style="height:12px;width:30%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-line" style="height:14px;width:80%;margin-bottom:10px;"></div>
+        <div class="skeleton skeleton-line" style="height:14px;width:90%;margin-bottom:10px;"></div>
+        <div class="skeleton skeleton-line" style="height:14px;width:55%;margin-bottom:24px;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="skeleton skeleton-avatar"></div>
+          <div style="flex:1;">
+            <div class="skeleton skeleton-line" style="height:13px;width:55%;margin-bottom:8px;"></div>
+            <div class="skeleton skeleton-line" style="height:12px;width:40%;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= BLOGS ================= -->
+  <section class="blogs section-padding" id="blogs">
+
+    <div class="section-header reveal">
+
+      <span class="section-tag">
+        LATEST UPDATES
+      </span>
+
+      <h2>Our Blog & Outreach Stories</h2>
+
+    </div>
+
+    <!--
+      ADDED: skeleton blog cards show instantly while Supabase loads.
+      main.js fades these out and replaces them with real data.
+    -->
+    <div class="blog-grid" id="blog-container">
+
+      <div class="blog-card">
+        <div class="skeleton" style="width:120px;min-width:120px;height:130px;border-radius:15px;flex-shrink:0;"></div>
+        <div class="blog-content" style="flex:1;">
+          <div class="skeleton skeleton-line" style="height:14px;width:80%;margin-bottom:10px;"></div>
+          <div class="skeleton skeleton-line" style="height:13px;width:95%;margin-bottom:8px;"></div>
+          <div class="skeleton skeleton-line" style="height:13px;width:70%;margin-bottom:16px;"></div>
+          <div class="skeleton skeleton-line" style="height:12px;width:40%;"></div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="skeleton" style="width:120px;min-width:120px;height:130px;border-radius:15px;flex-shrink:0;"></div>
+        <div class="blog-content" style="flex:1;">
+          <div class="skeleton skeleton-line" style="height:14px;width:70%;margin-bottom:10px;"></div>
+          <div class="skeleton skeleton-line" style="height:13px;width:90%;margin-bottom:8px;"></div>
+          <div class="skeleton skeleton-line" style="height:13px;width:60%;margin-bottom:16px;"></div>
+          <div class="skeleton skeleton-line" style="height:12px;width:35%;"></div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- BLOG MODAL -->
+
+    <div class="blog-modal" id="blog-modal">
+
+      <div class="blog-modal-content">
+
+        <span class="close-modal" onclick="closeBlogModal()">
+
+          &times;
+
+        </span>
+
+        <img loading="lazy" id="modal-image" src="" alt="">
+
+        <h2 id="modal-title"></h2>
+
+        <p class="modal-author" id="modal-author"></p>
+
+        <div id="modal-content"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= CTA SECTION ================= -->
+
+  <section class="cta">
+
+    <div class="cta-overlay"></div>
+
+    <div class="cta-content reveal">
+      <h2>Together We Can Change Lives</h2>
+
+      <p>
+        Your support helps us provide education, food, healthcare,
+        and hope to communities in need.
+      </p>
+
+      <button class="primary-btn" onclick="openDonateModal()">
+        Support The Mission
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ================= CONTACT SECTION ================= -->
+
+  <section class="contact section-padding" id="contact">
+
+    <div class="contact-container">
+
+      <!-- LEFT -->
+      <div class="contact-info reveal">
+        <span class="section-tag">CONTACT US</span>
+
+        <h2>Get In Touch</h2>
+
+        <p>
+          Reach out for partnerships, volunteering opportunities,
+          donations, or inquiries.
+        </p>
+
+        <div class="contact-details">
+          <p>📍 Kumasi, Ghana</p>
+          <p>📞 +233 244 466 203</p>
+          <p>✉️ info@rhemafoundation.org</p>
+        </div>
+      </div>
+
+
+      <!-- RIGHT -->
+      <div class="contact-form reveal">
+
+        <form id="contact-form">
+
+          <input type="text" name="username" id="contact-name" placeholder="Your Name" required>
+
+          <input type="email" name="email" id="contact-email" placeholder="Your Email" required>
+
+          <textarea rows="6" name="message" id="contact-message" placeholder="Your Message" required></textarea>
+
+          <button type="submit" id="contact-submit">Send Message</button>
+
+          <div id="contact-feedback" style="display:none;"></div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="donate-modal" id="donate-modal">
+
+    <div class="donate-modal-content">
+
+      <span class="donate-close" onclick="closeDonateModal()">
+        &times;
+      </span>
+
+      <div class="donate-header">
+        <h2>Make a Donation</h2>
+        <p>Your generosity changes lives in our community.</p>
+      </div>
+
+      <!-- AMOUNT PRESETS -->
+      <div class="amount-grid">
+        <button class="amount-btn selected" data-amount="20">GHS 20</button>
+        <button class="amount-btn" data-amount="50">GHS 50</button>
+        <button class="amount-btn" data-amount="100">GHS 100</button>
+        <button class="amount-btn" data-amount="200">GHS 200</button>
+        <button class="amount-btn" data-amount="500">GHS 500</button>
+        <button class="amount-btn" data-amount="1000">GHS 1000</button>
+      </div>
+
+      <!-- CUSTOM AMOUNT -->
+      <div class="donate-input-group">
+        <label>Or enter a custom amount (GHS)</label>
+        <input type="number" id="custom-amount" placeholder="e.g. 150" min="1">
+      </div>
+
+      <!-- EMAIL -->
+      <div class="donate-input-group">
+        <label>Your Email Address</label>
+        <input type="email" id="donor-email" placeholder="you@example.com" required>
+      </div>
+
+      <!-- PAY BUTTON -->
+      <button class="donate-pay-btn" onclick="launchPaystack()">
+        Donate Now
+      </button>
+
+      <p class="donate-secure">
+        🔒 Secured by Paystack — cards & mobile money accepted
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+        <h3>Rhema Foundation</h3>
+        <p>Empowering communities through compassion.</p>
+      </div>
+
+
+      <div class="footer-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/donate.js"></script>
+
+
+</body>
+
+</html>

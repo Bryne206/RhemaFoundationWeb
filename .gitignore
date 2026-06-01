@@ -1,0 +1,17 @@
+# Supabase local temp files
+supabase/.temp/
+
+# Environment files (if added in future)
+.env
+.env.local
+.env.production
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# Supabase function secrets (set these in Supabase dashboard instead)
+# PAYSTACK_SECRET_KEY=sk_live_...
