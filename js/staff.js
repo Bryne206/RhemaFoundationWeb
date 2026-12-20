@@ -48,7 +48,7 @@ async function start() {
     }
 
     me = row;
-    $('hello').textContent = `Hi ${me.full_name.split(' ')[0]}. Keep your profile up to date; it shows on the Team page.`;
+    $('hello').textContent = `Hi ${me.full_name.split(' ')[0]}. Keep your profile up to date. It shows on the Team page.`;
     $('view-page-link').href = `staff-member.html?s=${encodeURIComponent(me.slug)}`;
     fillProfile();
 }
