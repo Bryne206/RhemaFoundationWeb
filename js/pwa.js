@@ -123,3 +123,99 @@
     window.addEventListener('load', () => setTimeout(() => showCard('ios'), 4000));
   }
 })();
+
+// Pull down to refresh inside the installed app on phones. Browsers have this
+// built in, but an installed app does not, so it is added here.
+(function pullToRefresh() {
+  const isApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (!isApp || !('ontouchstart' in window)) return;
+
+  const THRESHOLD = 70;   // how far (after easing) the pull must go to reload
+  const MAX = 110;
+  const SKIP = '.donate-modal, .blog-modal, .install-card, #sidebar, .nav-links.open, input, textarea, select';
+  let startY = 0, startX = 0, pull = 0, active = false, decided = false, el = null;
+
+  // stop the page itself bouncing so only our indicator moves
+  document.documentElement.style.overscrollBehaviorY = 'contain';
+
+  function indicator() {
+    if (el) return el;
+    const css = document.createElement('style');
+    css.textContent = `
+      .ptr{position:fixed;top:0;left:50%;z-index:3000;width:40px;height:40px;margin-left:-20px;border-radius:50%;
+        background:#fff;color:#1d6fd6;border:1px solid #e2dbcf;box-shadow:0 4px 14px rgba(20,35,58,.14);
+        display:flex;align-items:center;justify-content:center;transform:translateY(-50px);opacity:0;pointer-events:none}
+      .ptr svg{width:20px;height:20px}
+      .ptr.is-back{transition:transform .2s ease,opacity .2s ease}
+      .ptr.is-loading svg{animation:ptr-spin .8s linear infinite}
+      @keyframes ptr-spin{to{transform:rotate(360deg)}}`;
+    document.head.appendChild(css);
+    el = document.createElement('div');
+    el.className = 'ptr';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function modalOpen() {
+    return [...document.querySelectorAll('.donate-modal, .blog-modal')].some((m) => getComputedStyle(m).display !== 'none');
+  }
+
+  function draw() {
+    const node = indicator();
+    node.classList.remove('is-back');
+    const y = Math.min(pull, MAX);
+    node.style.transform = `translateY(${y - 30}px)`;
+    node.style.opacity = String(Math.min(1, y / THRESHOLD));
+    node.querySelector('svg').style.transform = `rotate(${y * 3}deg)`;
+  }
+
+  function reset() {
+    if (!el) return;
+    el.classList.add('is-back');
+    el.style.transform = 'translateY(-50px)';
+    el.style.opacity = '0';
+  }
+
+  window.addEventListener('touchstart', (e) => {
+    active = false;
+    if (e.touches.length !== 1 || window.scrollY > 0) return;
+    if (e.target.closest && e.target.closest(SKIP)) return;
+    if (document.documentElement.classList.contains('app-splash') || modalOpen()) return;
+    startY = e.touches[0].clientY;
+    startX = e.touches[0].clientX;
+    pull = 0; decided = false; active = true;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (!active) return;
+    const dy = e.touches[0].clientY - startY;
+    const dx = e.touches[0].clientX - startX;
+    if (!decided && (Math.abs(dy) > 8 || Math.abs(dx) > 8)) {
+      decided = true;
+      // sideways swipes (gallery, testimonials) and upward scrolls are left alone
+      if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || window.scrollY > 0) { active = false; return; }
+    }
+    if (!decided) return;
+    pull = dy * 0.5;
+    if (e.cancelable) e.preventDefault();
+    draw();
+  }, { passive: false });
+
+  window.addEventListener('touchend', () => {
+    if (!active) return;
+    active = false;
+    if (pull >= THRESHOLD) {
+      const node = indicator();
+      node.classList.add('is-back', 'is-loading');
+      node.style.transform = `translateY(${THRESHOLD - 30}px)`;
+      node.style.opacity = '1';
+      setTimeout(() => location.reload(), 250);
+    } else {
+      reset();
+    }
+    pull = 0;
+  });
+  window.addEventListener('touchcancel', () => { active = false; pull = 0; reset(); });
+})();
