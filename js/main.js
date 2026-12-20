@@ -11,29 +11,19 @@ console.log(
 const menuToggle = document.getElementById('menu-toggle');
 const navLinksMenu = document.getElementById('nav-links');
 
+function setMenuOpen(open) {
+  navLinksMenu.classList.toggle('open', open);
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
 if (menuToggle && navLinksMenu) {
 
   menuToggle.addEventListener('click', () => {
-
-    navLinksMenu.classList.toggle('open');
-
-    menuToggle.textContent =
-      navLinksMenu.classList.contains('open')
-        ? '✕'
-        : '☰';
-
+    setMenuOpen(!navLinksMenu.classList.contains('open'));
   });
 
-  navLinksMenu.querySelectorAll('a').forEach(link => {
-
-    link.addEventListener('click', () => {
-
-      navLinksMenu.classList.remove('open');
-
-      menuToggle.textContent = '☰';
-
-    });
-
+  navLinksMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 
 }
@@ -394,69 +384,51 @@ loadBlogs();
 
 async function loadPublicGallery() {
 
-  const galleryTrack =
-    document.getElementById('gallery-track');
+  const galleryTrack = document.getElementById('gallery-track');
+  if (!galleryTrack) return;
 
-  const { data, error } =
-    await supabaseClient
-      .from('gallery')
-      .select('*')
-      .order('created_at', {
-        ascending: false
-      });
+  const { data, error } = await supabaseClient
+    .from('gallery')
+    .select('image_url, title')
+    .order('created_at', { ascending: false });
 
-  if (error) {
-
-    console.error(error);
+  if (error || !data || !data.length) {
+    if (error) console.error(error);
+    galleryTrack.closest('.gallery').style.display = data && !data.length ? 'none' : '';
     return;
-
   }
 
-  galleryTrack.innerHTML = '';
-
-  // FIRST SET
-  data.forEach((item) => {
-
-    galleryTrack.innerHTML += `
-
+  const slide = (item) => `
       <div class="gallery-slide">
+        <img decoding="async" src="${escapeHtmlText(item.image_url)}" alt="${escapeHtmlText(item.title)}">
+      </div>`;
 
-        <img
-          loading="lazy"
-          decoding="async"
-          src="${escapeHtmlText(item.image_url)}"
-          alt="${escapeHtmlText(item.title)}"
-        >
+  // Repeat the photos until one set is wider than the screen, then double it,
+  // so the loop never shows a gap however few photos there are.
+  const setWidth = data.length * 250;
+  const repeats = Math.max(1, Math.ceil((window.innerWidth + 200) / setWidth));
+  const oneSet = Array.from({ length: repeats }, () => data.map(slide).join('')).join('');
 
-      </div>
+  galleryTrack.innerHTML = oneSet + oneSet;
 
-    `;
-
-  });
-
-  // DUPLICATE SET
-  data.forEach((item) => {
-
-    galleryTrack.innerHTML += `
-
-      <div class="gallery-slide">
-
-        <img
-          loading="lazy"
-          decoding="async"
-          src="${escapeHtmlText(item.image_url)}"
-          alt="${escapeHtmlText(item.title)}"
-        >
-
-      </div>
-
-    `;
-
-  });
+  // ~4 seconds per photo keeps the pace the same whatever the count
+  galleryTrack.style.animationDuration = `${data.length * repeats * 4}s`;
+  galleryTrack.classList.add('is-ready');
 
 }
 
-loadPublicGallery();
+// Only fetch the gallery when it is about to scroll into view.
+(function deferGallery() {
+  const section = document.getElementById('gallery');
+  if (!section || !('IntersectionObserver' in window)) { loadPublicGallery(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      io.disconnect();
+      loadPublicGallery();
+    }
+  }, { rootMargin: '600px 0px' });
+  io.observe(section);
+})();
 
 
 

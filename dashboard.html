@@ -35,6 +35,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            touch-action: manipulation;
+        }
+
         body {
             font-family: 'Poppins', system-ui, sans-serif;
             background: var(--paper);
@@ -75,41 +79,65 @@
             padding: 2px;
         }
 
-        .topbar h1 {
-            font-size: 1.05rem;
-            font-weight: 600;
-            margin-right: auto;
+        .crumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            font-size: 0.95rem;
+            white-space: nowrap;
         }
 
-        .topbar a,
-        .logout-btn {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.85rem;
+        .crumbs a {
+            color: rgba(255, 255, 255, 0.7);
             text-decoration: none;
-            background: none;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 999px;
-            padding: 6px 14px;
-            cursor: pointer;
         }
 
-        .topbar a:hover,
-        .logout-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
+        .crumbs a:hover {
+            color: var(--white);
+        }
+
+        .crumb-sep {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .crumb-current {
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* ================= SIDEBAR LAYOUT ================= */
 
+        /* hamburger that morphs into an X */
         .menu-btn {
             display: none;
+            position: relative;
+            width: 36px;
+            height: 36px;
             background: none;
             border: none;
-            color: var(--white);
-            font-size: 1.4rem;
-            line-height: 1;
-            padding: 4px 6px;
             cursor: pointer;
+            flex-shrink: 0;
         }
+
+        .menu-btn span {
+            position: absolute;
+            left: 8px;
+            width: 20px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--white);
+            transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+        }
+
+        .menu-btn span:nth-child(1) { top: 11px; }
+        .menu-btn span:nth-child(2) { top: 17px; }
+        .menu-btn span:nth-child(3) { top: 23px; }
+
+        .menu-btn[aria-expanded="true"] span:nth-child(1) { top: 17px; transform: rotate(45deg); }
+        .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+        .menu-btn[aria-expanded="true"] span:nth-child(3) { top: 17px; transform: rotate(-45deg); }
 
         .sidebar {
             position: fixed;
@@ -161,6 +189,25 @@
             margin-top: auto;
             border-top: 1px solid var(--line);
             padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .logout-btn {
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.93rem;
+            font-weight: 500;
+            color: var(--red);
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #fbeeeb;
         }
 
         .sidebar-backdrop {
@@ -187,26 +234,29 @@
             margin-bottom: 14px;
         }
 
-        .quick-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 10px;
-        }
-
-        .quick-links a {
+        .tool-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
             background: var(--white);
             border: 1px solid var(--line);
             border-radius: var(--radius);
-            padding: 14px 16px;
-            color: var(--ink);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.92rem;
+            padding: 16px 18px;
         }
 
-        .quick-links a:hover {
-            border-color: var(--blue);
-            color: var(--blue);
+        .tool-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .tool-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .tool-card button {
+            flex-shrink: 0;
         }
 
         .panel .panel-body {
@@ -220,9 +270,8 @@
             }
 
             .sidebar {
-                top: 0;
+                top: 56px;
                 width: 260px;
-                padding-top: 20px;
                 transform: translateX(-100%);
                 transition: transform 0.25s ease;
                 z-index: 40;
@@ -236,7 +285,7 @@
             .sidebar-backdrop.is-open {
                 display: block;
                 position: fixed;
-                inset: 0;
+                inset: 56px 0 0 0;
                 background: rgba(14, 24, 40, 0.45);
                 z-index: 30;
             }
@@ -429,9 +478,24 @@
             border-top: 1px solid var(--line);
         }
 
+        #blog-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
         .blog-item {
             flex-direction: column;
             align-items: stretch;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 0 0 12px;
+            overflow: hidden;
+        }
+
+        .blog-item > *:not(img) {
+            padding-left: 12px;
+            padding-right: 12px;
         }
 
         .testimonial-item img,
@@ -445,7 +509,8 @@
 
         .blog-item img {
             width: 100%;
-            height: 120px;
+            height: 140px;
+            border-radius: 0;
         }
 
         .testimonial-info {
@@ -628,8 +693,9 @@
                 grid-column: span 2;
             }
 
-            .topbar a {
-                display: none;
+            .tool-card {
+                flex-direction: column;
+                align-items: flex-start;
             }
 
             .panel-head {
@@ -690,11 +756,15 @@
     <!-- TOP BAR -->
     <header class="topbar">
         <div class="topbar-inner">
-            <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+            <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
             <img src="assets/icons/rhemalogo.png" alt="">
-            <h1>Rhema Admin</h1>
-            <a href="index.html" target="_blank" rel="noopener">View site</a>
-            <button class="logout-btn" id="logout-btn">Log out</button>
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <a href="#overview">Rhema Admin</a>
+                <span class="crumb-sep" aria-hidden="true">/</span>
+                <span class="crumb-current" id="crumb-current">Overview</span>
+            </nav>
         </div>
     </header>
 
@@ -708,7 +778,8 @@
         <a href="#gallery" data-nav="gallery">Gallery</a>
         <a href="#staff" data-nav="staff">Staff</a>
         <div class="sidebar-foot">
-            <a href="index.html" target="_blank" rel="noopener">View site &nearr;</a>
+            <a href="index.html">&larr; Back to website</a>
+            <button class="logout-btn" id="logout-btn">Log out</button>
         </div>
     </nav>
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
@@ -740,12 +811,12 @@
                 <p>Raised (GHS)</p>
             </div>
         </div>
-        <div class="quick-links">
-            <a href="#messages">Read messages <span id="quick-unread"></span></a>
-            <a href="#testimonials">Add a testimonial</a>
-            <a href="#blogs">Write a blog post</a>
-            <a href="#gallery">Upload photos</a>
-            <a href="#staff">Invite staff</a>
+        <div class="tool-card" id="optimise-card">
+            <div>
+                <h3>Speed up older photos</h3>
+                <p id="optimise-status">Photos uploaded before compression was added can be several MB each, which slows the website. This shrinks them in your browser and swaps them in. The originals stay in storage.</p>
+            </div>
+            <button type="button" class="submit-btn" id="optimise-btn">Optimise photos</button>
         </div>
         </section>
 
@@ -953,6 +1024,7 @@
     <script src="js/supabase.js"></script>
     <script src="js/image-compress.js"></script>
     <script src="js/dashboard-nav.js"></script>
+    <script src="js/dashboard-optimise.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/gallery.js"></script>
     <script src="js/dashboard-staff.js"></script>
