@@ -21,7 +21,7 @@ function initials(name) {
 
 function photoHtml(member, cls) {
   return member.photo_url
-    ? `<img class="${cls}" src="${esc(member.photo_url)}" alt="${esc(member.full_name)}" loading="lazy" decoding="async">`
+    ? `<img class="${cls}" src="${esc(member.photo_url)}" alt="${esc(member.full_name)}" decoding="async">`
     : `<div class="${cls} photo-fallback" aria-hidden="true">${esc(initials(member.full_name))}</div>`;
 }
 
@@ -37,6 +37,8 @@ async function loadTeam() {
 
   if (error) { grid.innerHTML = '<p class="team-empty">Could not load the team right now.</p>'; return; }
   if (!data.length) { grid.innerHTML = '<p class="team-empty">Team profiles are on their way.</p>'; return; }
+
+  await preloadImages(data.map((m) => m.photo_url));
 
   grid.innerHTML = data.map((m) => `
     <a class="team-card" href="staff-member.html?s=${encodeURIComponent(m.slug)}">
@@ -65,6 +67,8 @@ async function loadMember() {
     status.textContent = 'We could not find that team member.';
     return;
   }
+
+  await preloadImages([m.photo_url]);
 
   status.hidden = true;
   document.title = `${m.full_name} · Rhema Foundation`;

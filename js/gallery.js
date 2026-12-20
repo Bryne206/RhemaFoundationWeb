@@ -62,7 +62,7 @@ galleryForm?.addEventListener('submit', async (e) => {
   const fileName = `${Date.now()}-${imageFile.name}`;
 
   const { error: uploadError } = await supabaseClient
-    .storage.from('gallery').upload(fileName, imageFile);
+    .storage.from('gallery').upload(fileName, imageFile, { cacheControl: '31536000' });
 
   if (uploadError) {
     console.error(uploadError);

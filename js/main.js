@@ -256,46 +256,30 @@ async function loadTestimonials() {
 
   }
 
+  await preloadImages(data.map((item) => item.image_url));
+
   container.style.opacity = '0';
   container.style.transition = 'opacity 0.3s ease';
 
-  setTimeout(() => {
+  requestAnimationFrame(() => {
 
-    container.innerHTML = '';
-
-    data.forEach((item) => {
-
-      container.innerHTML += `
-
+    container.innerHTML = data.map((item) => `
         <div class="testimonial-card reveal active">
-
-          <p>${item.message}</p>
-
+          <p>${escapeHtmlText(item.message)}</p>
           <div class="person">
-
-            <img
-              loading="lazy"
-              decoding="async"
-              width="44" height="44"
-              src="${item.image_url}"
-              alt="${item.name}">
-
+            <img decoding="async" width="44" height="44"
+              src="${escapeHtmlText(item.image_url)}"
+              alt="${escapeHtmlText(item.name)}">
             <div>
-              <h4>${item.name}</h4>
-              <span>${item.role}</span>
+              <h4>${escapeHtmlText(item.name)}</h4>
+              <span>${escapeHtmlText(item.role)}</span>
             </div>
-
           </div>
-
-        </div>
-
-      `;
-
-    });
+        </div>`).join('');
 
     container.style.opacity = '1';
 
-  }, 300);
+  });
 
 }
 
@@ -343,12 +327,12 @@ async function loadBlogs() {
 
   }
 
+  await preloadImages(data.map((blog) => blog.image_url));
+
   container.style.opacity = '0';
   container.style.transition = 'opacity 0.3s ease';
 
-  setTimeout(() => {
-
-    container.innerHTML = '';
+  requestAnimationFrame(() => {
 
     // Everything from the database is escaped,
     // and the full post is passed to the modal by index, not inline in HTML.
@@ -358,7 +342,7 @@ async function loadBlogs() {
       const byline = `By ${escapeHtmlText(blog.author)}`;
       return `
         <div class="blog-card">
-          <img loading="lazy" decoding="async"
+          <img decoding="async"
             src="${escapeHtmlText(blog.image_url)}" alt="${escapeHtmlText(blog.title)}">
           <div class="blog-content">
             <h3>${escapeHtmlText((blog.title || '').substring(0, 55))}</h3>
@@ -373,7 +357,7 @@ async function loadBlogs() {
 
     container.style.opacity = '1';
 
-  }, 300);
+  });
 
 }
 
@@ -398,6 +382,9 @@ async function loadPublicGallery() {
     return;
   }
 
+  // wait for the photos so the strip starts full rather than with blank tiles
+  await preloadImages(data.map((item) => item.image_url));
+
   const slide = (item) => `
       <div class="gallery-slide">
         <img decoding="async" src="${escapeHtmlText(item.image_url)}" alt="${escapeHtmlText(item.title)}">
@@ -417,18 +404,7 @@ async function loadPublicGallery() {
 
 }
 
-// Only fetch the gallery when it is about to scroll into view.
-(function deferGallery() {
-  const section = document.getElementById('gallery');
-  if (!section || !('IntersectionObserver' in window)) { loadPublicGallery(); return; }
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) {
-      io.disconnect();
-      loadPublicGallery();
-    }
-  }, { rootMargin: '600px 0px' });
-  io.observe(section);
-})();
+loadPublicGallery();
 
 
 

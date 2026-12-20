@@ -23,7 +23,7 @@ function toast(text) {
 async function uploadTo(bucket, rawFile) {
     const file = await compressImage(rawFile);
     const path = `${me.user_id}/${Date.now()}-${file.name.replace(/[^\w.-]+/g, '_')}`;
-    const { error } = await supabaseClient.storage.from(bucket).upload(path, file);
+    const { error } = await supabaseClient.storage.from(bucket).upload(path, file, { cacheControl: '31536000' });
     if (error) { console.error(error); return null; }
     return supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }

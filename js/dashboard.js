@@ -60,7 +60,7 @@ async function uploadImage(file, bucketName) {
     const fileName = `${Date.now()}-${file.name}`;
     const { data, error } = await supabaseClient.storage
         .from(bucketName)
-        .upload(fileName, file);
+        .upload(fileName, file, { cacheControl: '31536000' });
 
     if (error) { console.error(error); return null; }
 
