@@ -365,7 +365,7 @@ async function loadBlogs() {
             <p>${escapeHtmlText((blog.content || '').substring(0, 110).trim())}…</p>
             <div class="blog-author">${byline}</div>
             <button class="read-more-btn" onclick="openBlogPost(${i})">
-              Read the story &rarr;
+              Read the story
             </button>
           </div>
         </div>`;
