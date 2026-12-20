@@ -1,7 +1,3 @@
-<!-- =========================
-ADMIN DASHBOARD
-========================= -->
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,510 +10,547 @@ ADMIN DASHBOARD
     <meta name="robots" content="noindex, nofollow">
     <title>Rhema Dashboard</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --ink: #14233a;
+            --ink-soft: #3c4758;
+            --muted: #667085;
+            --paper: #f8f5ef;
+            --white: #ffffff;
+            --line: #e2dbcf;
+            --blue: #1d6fd6;
+            --blue-dark: #1558ad;
+            --red: #c2412d;
+            --green: #1f8a4c;
+            --radius: 12px;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background: #f4f7fb;
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* ================= SIDEBAR ================= */
-
-        .sidebar {
-            width: 260px;
-            background: #0a0f1c;
-            color: white;
-            padding: 30px 20px;
-            position: fixed;
-            height: 100%;
-            overflow-y: auto;
-        }
-
-        .sidebar h2 {
-            margin-bottom: 40px;
-            font-size: 24px;
-        }
-
-        .sidebar ul {
-            list-style: none;
-        }
-
-        .sidebar ul li {
-            margin-bottom: 10px;
-        }
-
-        .sidebar ul li a {
-            color: white;
-            text-decoration: none;
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
             font-size: 15px;
-            display: block;
-            padding: 12px;
-            border-radius: 10px;
-            transition: 0.3s;
+            line-height: 1.5;
         }
 
-        .sidebar ul li a:hover {
-            background: #0f7cff;
+        button,
+        input,
+        textarea {
+            font-family: inherit;
         }
 
-        .logout-btn {
-            margin-top: 30px;
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: #ff4d4d;
-            color: white;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .logout-btn:hover {
-            opacity: 0.85;
-        }
-
-        /* ================= MAIN ================= */
-
-        .main-content {
-            margin-left: 260px;
-            width: 100%;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-        }
+        /* ================= TOP BAR ================= */
 
         .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .topbar-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 12px 16px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 12px;
+        }
+
+        .topbar img {
+            width: 32px;
+            height: 32px;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 2px;
         }
 
         .topbar h1 {
-            font-size: 36px;
-            color: #111;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-right: auto;
+        }
+
+        .topbar a,
+        .logout-btn {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            text-decoration: none;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+
+        .topbar a:hover,
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-content {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
         }
 
         /* ================= STATS ================= */
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
         .stat-card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 14px 16px;
         }
 
         .stat-card h2 {
-            font-size: 36px;
-            color: #0f7cff;
-            margin-bottom: 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
         }
 
         .stat-card p {
-            color: #555;
-            font-size: 14px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 4px;
         }
 
-        /* ================= SECTIONS ================= */
+        /* ================= DROPDOWN PANELS ================= */
 
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            width: 100%;
-        }
-
-        .form-section {
-            background: white;
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            width: 100%;
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
             overflow: hidden;
         }
 
-        .form-section h2 {
-            margin-bottom: 25px;
-            color: #111;
-            font-size: 22px;
+        .panel>summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 18px;
+            font-weight: 600;
+            font-size: 1rem;
+            user-select: none;
         }
 
-        .section-full {
-            background: white;
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            width: 100%;
+        .panel>summary::-webkit-details-marker {
+            display: none;
         }
 
-        .section-full h2 {
-            margin-bottom: 25px;
-            color: #111;
-            font-size: 22px;
+        .panel>summary::after {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-right: 2px solid var(--muted);
+            border-bottom: 2px solid var(--muted);
+            transform: rotate(45deg);
+            margin-left: 4px;
+            transition: transform 0.2s;
         }
 
-        /* ================= INPUTS ================= */
+        .panel[open]>summary::after {
+            transform: rotate(-135deg);
+        }
+
+        .panel>summary .title {
+            margin-right: auto;
+        }
+
+        .badge,
+        .total-raised {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 3px 10px;
+            white-space: nowrap;
+        }
+
+        .panel-body {
+            padding: 0 18px 18px;
+            border-top: 1px solid var(--line);
+        }
+
+        /* nested "add new" dropdown inside a panel */
+        .sub {
+            margin-top: 16px;
+            border: 1px dashed var(--line);
+            border-radius: 10px;
+        }
+
+        .sub>summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .sub>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .sub>summary::before {
+            content: '+ ';
+        }
+
+        .sub[open]>summary::before {
+            content: '− ';
+        }
+
+        .sub>form {
+            padding: 0 14px 14px;
+        }
+
+        .list-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin: 18px 0 8px;
+        }
+
+        .staff-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin: 0 0 12px;
+        }
+
+        /* ================= FORMS ================= */
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
         .input-group label {
             display: block;
-            margin-bottom: 8px;
+            font-size: 0.82rem;
             font-weight: 500;
-            font-size: 14px;
+            margin-bottom: 4px;
         }
 
         .input-group input,
         .input-group textarea {
             width: 100%;
-            padding: 14px;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-            outline: none;
-            font-size: 15px;
-            font-family: inherit;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--paper);
+            font-size: 0.95rem;
+            color: var(--ink);
+        }
+
+        .input-group input[type="file"] {
+            padding: 8px;
+            font-size: 0.85rem;
         }
 
         .input-group input:focus,
         .input-group textarea:focus {
-            border-color: #0f7cff;
+            outline: 2px solid var(--blue);
+            outline-offset: -1px;
+            background: var(--white);
         }
 
-        /* ================= BUTTONS ================= */
-
+        form button[type="submit"],
         .submit-btn {
-            padding: 15px 25px;
+            background: var(--blue);
+            color: var(--white);
             border: none;
-            border-radius: 12px;
-            background: #0f7cff;
-            color: white;
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-size: 0.92rem;
+            font-weight: 500;
             cursor: pointer;
-            font-size: 15px;
-            font-weight: 600;
-            transition: 0.3s;
-            font-family: inherit;
-            width: 100%;
         }
 
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(15, 124, 255, 0.3);
+        form button[type="submit"]:hover {
+            background: var(--blue-dark);
         }
 
-        .delete-btn {
-            background: #ff4d4d;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
+        form button[type="submit"]:disabled {
+            opacity: 0.6;
         }
 
-        .edit-btn {
-            background: #0f7cff;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-        }
+        /* ================= LIST ITEMS ================= */
 
-        /* ================= TESTIMONIALS ================= */
-
-        .testimonial-item {
-            background: #f9fafc;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 15px;
+        .testimonial-item,
+        .blog-item {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            border: 1px solid #eee;
+            gap: 12px;
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
         }
-
-        .testimonial-info {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .testimonial-info img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .testimonial-actions {
-            display: flex;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        /* ================= BLOGS ================= */
 
         .blog-item {
-            background: #f9fafc;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 15px;
-            border: 1px solid #eee;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .testimonial-item img,
+        .blog-item img {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
         }
 
         .blog-item img {
             width: 100%;
-            max-height: 180px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 12px;
+            height: 120px;
         }
 
-        .blog-actions {
-            margin-top: 12px;
+        .testimonial-info {
             display: flex;
-            gap: 8px;
-        }
-
-        /* ================= DONATIONS TABLE ================= */
-
-        .donations-header {
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-            gap: 15px;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
         }
 
-        .donations-header h2 {
-            margin-bottom: 0;
+        .testimonial-info h3,
+        .blog-item h3 {
+            font-weight: 600;
         }
 
-        .total-raised {
-            background: linear-gradient(135deg, #2DA8FF, #0057C8);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 15px;
+        .testimonial-info>div {
+            min-width: 0;
+        }
+
+        .testimonial-info small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .testimonial-actions,
+        .blog-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .edit-btn,
+        .delete-btn,
+        .msg-btn {
+            border: 1px solid var(--line);
+            background: var(--white);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        .delete-btn {
+            color: var(--red);
+        }
+
+        .edit-btn:hover,
+        .delete-btn:hover,
+        .msg-btn:hover {
+            background: var(--paper);
+        }
+
+        #gallery-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+        }
+
+        .gallery-card {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-card h3 {
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 6px 8px 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .gallery-card .delete-btn {
+            margin: 6px 8px 8px;
+        }
+
+        /* ================= TABLES ================= */
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 14px;
         }
 
         .donations-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 14px;
+            font-size: 0.88rem;
         }
 
         .donations-table th {
-            background: #f4f7fb;
-            padding: 14px 16px;
             text-align: left;
+            font-size: 0.75rem;
             font-weight: 600;
-            color: #555;
-            border-bottom: 2px solid #eee;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--line);
         }
 
         .donations-table td {
-            padding: 14px 16px;
-            border-bottom: 1px solid #f0f0f0;
-            color: #333;
-        }
-
-        .donations-table tr:hover td {
-            background: #f9fafc;
-        }
-
-        .donations-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .status-badge {
-            background: #e6f9f0;
-            color: #1a9e5c;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .message-row.unread td {
-            font-weight: 600;
+            padding: 10px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
         }
 
         .message-text {
-            white-space: pre-wrap;
-            max-width: 480px;
+            max-width: 360px;
+            white-space: pre-line;
         }
 
-        .msg-btn {
-            border: 1px solid #ddd;
-            background: #fff;
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 12px;
-            cursor: pointer;
-            margin: 2px;
+        .status-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #e6f4ec;
+            color: var(--green);
         }
 
-        .staff-invite {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0 16px;
-            align-items: end;
+        .message-row.unread td:first-child {
+            font-weight: 600;
         }
 
-        .staff-invite .submit-btn {
-            margin-bottom: 20px;
-        }
-
-        .staff-note {
-            font-size: 13px;
-            color: #777;
-            margin: -6px 0 20px;
+        .message-row.unread td:first-child::before {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--blue);
+            margin-right: 6px;
+            vertical-align: middle;
         }
 
         .empty-state {
             text-align: center;
-            padding: 40px;
-            color: #999;
+            color: var(--muted);
+            padding: 24px !important;
         }
 
-        .table-wrap {
-            overflow-x: auto;
-        }
+        /* ================= MOBILE ================= */
 
-        /* ================= DASHBOARD SECTION LAYOUT ================= */
+        @media (max-width: 760px) {
 
-        .dashboard-section {
-            display: grid;
-            grid-template-columns: 340px 1fr;
-            gap: 30px;
-            width: 100%;
-        }
-
-        .manage-section {
-            background: white;
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-        }
-
-        .manage-section h2 {
-            margin-bottom: 25px;
-            color: #111;
-            font-size: 20px;
-        }
-
-        /* ================= GALLERY GRID ================= */
-
-        #gallery-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-            gap: 16px;
-        }
-
-        /* ================= GALLERY CARD ================= */
-
-        .gallery-card {
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .gallery-card img {
-            width: 100%;
-            height: 140px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .gallery-card-info {
-            padding: 10px 12px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .gallery-card h3 {
-            font-size: 0.85rem;
-            color: #07101f;
-            line-height: 1.3;
-            margin: 0;
-            padding: 10px 12px 0;
-        }
-
-        .gallery-card .delete-btn {
-            width: calc(100% - 24px);
-            margin: 8px 12px 12px;
-            padding: 9px;
-            border: none;
-            border-radius: 10px;
-            background: #ff4d4d;
-            color: white;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: 0.2s;
-            font-family: inherit;
-            font-weight: 500;
-        }
-
-        .gallery-card .delete-btn:hover {
-            background: #e33b3b;
-        }
-
-        /* ================= RESPONSIVE ================= */
-
-        @media (max-width: 900px) {
-            .dashboard-section {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            #gallery-list {
+            .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-        }
 
-        /* ================= RESPONSIVE ================= */
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
 
-        @media(max-width: 900px) {
-            .sidebar {
+            .stat-card {
+                padding: 10px 12px;
+            }
+
+            .stat-card h2 {
+                font-size: 1.15rem;
+            }
+
+            .stat-card:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .stat-card:last-child {
+                grid-column: span 2;
+            }
+
+            .topbar a {
                 display: none;
             }
 
-            .main-content {
-                margin-left: 0;
-                padding: 20px;
+            /* tables become stacked cards on phones */
+            .donations-table thead {
+                display: none;
+            }
+
+            .donations-table,
+            .donations-table tbody,
+            .donations-table tr,
+            .donations-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .donations-table tr {
+                padding: 10px 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .donations-table td {
+                border: none;
+                padding: 2px 0;
+            }
+
+            #donations-list td:nth-child(1) {
+                display: none;
+            }
+
+            #donations-list td:nth-child(3) {
+                font-weight: 700;
+                font-size: 1rem;
+            }
+
+            .message-text {
+                max-width: none;
+                margin: 4px 0;
+            }
+
+            .table-wrap {
+                overflow: visible;
             }
         }
     </style>
@@ -526,292 +559,244 @@ ADMIN DASHBOARD
 
 <body>
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
-        <h2>Rhema Admin</h2>
-        <ul>
-            <li><a href="#top">📊 Dashboard</a></li>
-            <li><a href="#testimonials-section">💬 Testimonials</a></li>
-            <li><a href="#blogs-section">📝 Blogs</a></li>
-            <li><a href="#donations-section">💰 Donations</a></li>
-            <li><a href="#messages-section">✉️ Messages</a></li>
-            <li><a href="#gallery-section">📷 Gallery</a></li>
-            <li><a href="#staff-section">👥 Staff</a></li>
-        </ul>
-        <button class="logout-btn" id="logout-btn">Logout</button>
-    </div>
-
-    <!-- MAIN -->
-    <div class="main-content" id="top">
-
-        <!-- TOPBAR -->
-        <div class="topbar">
-            <h1>Dashboard</h1>
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <img src="assets/icons/rhemalogo.png" alt="">
+            <h1>Rhema Admin</h1>
+            <a href="index.html" target="_blank" rel="noopener">View site</a>
+            <button class="logout-btn" id="logout-btn">Log out</button>
         </div>
+    </header>
+
+    <main class="main-content" id="top">
 
         <!-- LIVE STATS -->
         <div class="stats-grid">
             <div class="stat-card">
                 <h2 id="stat-testimonials">—</h2>
-                <p>Total Testimonials</p>
+                <p>Testimonials</p>
             </div>
             <div class="stat-card">
                 <h2 id="stat-blogs">—</h2>
-                <p>Blog Posts</p>
+                <p>Blog posts</p>
             </div>
             <div class="stat-card">
                 <h2 id="stat-gallery">—</h2>
-                <p>Gallery Images</p>
+                <p>Gallery photos</p>
             </div>
             <div class="stat-card">
                 <h2 id="stat-donations">—</h2>
-                <p>Total Donations</p>
+                <p>Donations</p>
             </div>
             <div class="stat-card">
                 <h2 id="stat-raised">—</h2>
-                <p>Total Raised (GHS)</p>
+                <p>Raised (GHS)</p>
             </div>
         </div>
 
-        <!-- ================= TESTIMONIALS ================= -->
-        <div class="dashboard-grid" id="testimonials-section">
-
-            <!-- ADD TESTIMONIAL -->
-            <div class="form-section">
-                <h2>Add Testimonial</h2>
-                <form id="testimonial-form">
-                    <div class="input-group">
-                        <label>Name</label>
-                        <input type="text" id="name" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Role</label>
-                        <input type="text" id="role" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Message</label>
-                        <textarea id="message" rows="5" required></textarea>
-                    </div>
-                    <div class="input-group">
-                        <label>Volunteer Photo</label>
-                        <input type="file" id="testimonial-image" accept="image/*">
-                    </div>
-                    <button type="submit" class="submit-btn">Add Testimonial</button>
-                </form>
+        <!-- ================= MESSAGES ================= -->
+        <details class="panel" id="messages-section">
+            <summary>
+                <span class="title">Messages</span>
+                <span class="badge" id="unread-badge">Loading...</span>
+            </summary>
+            <div class="panel-body">
+                <div class="table-wrap">
+                    <table class="donations-table">
+                        <thead>
+                            <tr>
+                                <th>From</th>
+                                <th>Message</th>
+                                <th>Received</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-list">
+                            <tr>
+                                <td colspan="4" class="empty-state">Loading messages...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-
-            <!-- MANAGE TESTIMONIALS -->
-            <div class="form-section">
-                <h2>Manage Testimonials</h2>
-                <div id="testimonial-list"></div>
-            </div>
-
-        </div>
-
-        <!-- ================= BLOGS ================= -->
-        <div class="dashboard-grid" id="blogs-section">
-
-            <!-- ADD BLOG -->
-            <div class="form-section">
-                <h2>Add Blog Post</h2>
-                <form id="blog-form">
-                    <div class="input-group">
-                        <label>Blog Title</label>
-                        <input type="text" id="blog-title" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Author</label>
-                        <input type="text" id="blog-author" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Blog Cover Image</label>
-                        <input type="file" id="blog-image" accept="image/*">
-                    </div>
-                    <div class="input-group">
-                        <label>Content</label>
-                        <textarea id="blog-content" rows="8" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Publish Blog</button>
-                </form>
-            </div>
-
-            <!-- MANAGE BLOGS -->
-            <div class="form-section">
-                <h2>Manage Blogs</h2>
-                <div id="blog-list"></div>
-            </div>
-
-        </div>
+        </details>
 
         <!-- ================= DONATIONS ================= -->
-        <div class="section-full" id="donations-section">
-
-            <div class="donations-header">
-                <h2>💰 Donations</h2>
-                <div class="total-raised" id="total-raised-badge">Loading...</div>
-            </div>
-
-            <div class="table-wrap">
-                <table class="donations-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Email</th>
-                            <th>Amount (GHS)</th>
-                            <th>Reference</th>
-                            <th>Status</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody id="donations-list">
-                        <tr>
-                            <td colspan="6" class="empty-state">Loading donations...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </div>
-
-
-        <!-- ================= CONTACT MESSAGES ================= -->
-        <div class="section-full" id="messages-section">
-
-            <div class="donations-header">
-                <h2>✉️ Messages</h2>
-                <div class="total-raised" id="unread-badge">Loading...</div>
-            </div>
-
-            <div class="table-wrap">
-                <table class="donations-table">
-                    <thead>
-                        <tr>
-                            <th>From</th>
-                            <th>Message</th>
-                            <th>Received</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody id="messages-list">
-                        <tr>
-                            <td colspan="4" class="empty-state">Loading messages...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </div>
-
-
-        <!-- ================= GALLERY SECTION ================= -->
-
-        <section class="dashboard-section" id="gallery-section">
-
-            <div class="form-section">
-
-                <h2>Add Gallery Image</h2>
-
-                <form id="gallery-form">
-
-                    <div class="input-group">
-
-                        <label>
-                            Image Title
-                        </label>
-
-                        <input type="text" id="gallery-title" required>
-
-                    </div>
-
-                    <div class="input-group">
-
-                        <label>
-                            Upload Image
-                        </label>
-
-                        <input type="file" id="gallery-image" accept="image/*" required>
-
-                    </div>
-
-                    <button type="submit">
-
-                        Upload Image
-
-                    </button>
-
-                </form>
-
-            </div>
-
-
-            <!-- ================= GALLERY LIST ================= -->
-
-            <div class="manage-section">
-
-                <h2>Manage Gallery</h2>
-
-                <div id="gallery-list">
-
+        <details class="panel" id="donations-section">
+            <summary>
+                <span class="title">Donations</span>
+                <span class="total-raised" id="total-raised-badge">Loading...</span>
+            </summary>
+            <div class="panel-body">
+                <div class="table-wrap">
+                    <table class="donations-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Email</th>
+                                <th>Amount (GHS)</th>
+                                <th>Reference</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donations-list">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading donations...</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-
             </div>
+        </details>
 
-        </section>
+        <!-- ================= TESTIMONIALS ================= -->
+        <details class="panel" id="testimonials-section">
+            <summary><span class="title">Testimonials</span></summary>
+            <div class="panel-body">
+
+                <details class="sub">
+                    <summary>Add a testimonial</summary>
+                    <form id="testimonial-form">
+                        <div class="input-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="role">Role</label>
+                            <input type="text" id="role" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" required></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="testimonial-image">Photo</label>
+                            <input type="file" id="testimonial-image" accept="image/*">
+                        </div>
+                        <button type="submit" class="submit-btn">Add Testimonial</button>
+                    </form>
+                </details>
+
+                <p class="list-title">Published</p>
+                <div id="testimonial-list"></div>
+            </div>
+        </details>
+
+        <!-- ================= BLOGS ================= -->
+        <details class="panel" id="blogs-section">
+            <summary><span class="title">Blog posts</span></summary>
+            <div class="panel-body">
+
+                <details class="sub">
+                    <summary>Write a blog post</summary>
+                    <form id="blog-form">
+                        <div class="input-group">
+                            <label for="blog-title">Title</label>
+                            <input type="text" id="blog-title" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="blog-author">Author</label>
+                            <input type="text" id="blog-author" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="blog-image">Cover image</label>
+                            <input type="file" id="blog-image" accept="image/*">
+                        </div>
+                        <div class="input-group">
+                            <label for="blog-content">Content</label>
+                            <textarea id="blog-content" rows="7" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Publish Blog</button>
+                    </form>
+                </details>
+
+                <p class="list-title">Published</p>
+                <div id="blog-list"></div>
+            </div>
+        </details>
+
+        <!-- ================= GALLERY ================= -->
+        <details class="panel" id="gallery-section">
+            <summary><span class="title">Gallery</span></summary>
+            <div class="panel-body">
+
+                <details class="sub">
+                    <summary>Upload a photo</summary>
+                    <form id="gallery-form">
+                        <div class="input-group">
+                            <label for="gallery-title">Caption</label>
+                            <input type="text" id="gallery-title" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="gallery-image">Photo</label>
+                            <input type="file" id="gallery-image" accept="image/*" required>
+                        </div>
+                        <button type="submit">Upload Image</button>
+                    </form>
+                </details>
+
+                <p class="list-title">Photos</p>
+                <div id="gallery-list"></div>
+            </div>
+        </details>
 
         <!-- ================= STAFF ================= -->
-        <div class="section-full" id="staff-section">
+        <details class="panel" id="staff-section">
+            <summary>
+                <span class="title">Staff</span>
+                <span class="badge" id="staff-badge">—</span>
+            </summary>
+            <div class="panel-body">
 
-            <div class="donations-header">
-                <h2>👥 Staff</h2>
-                <a class="msg-btn" href="team.html" target="_blank" rel="noopener">View team page</a>
+                <details class="sub">
+                    <summary>Invite a staff member</summary>
+                    <form id="staff-invite-form">
+                        <div class="input-group">
+                            <label for="staff-email">Email</label>
+                            <input type="email" id="staff-email" required autocomplete="off">
+                        </div>
+                        <div class="input-group">
+                            <label for="staff-name">Full name</label>
+                            <input type="text" id="staff-name" maxlength="120" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="staff-role">Role</label>
+                            <input type="text" id="staff-role" maxlength="120" placeholder="e.g. Programmes coordinator">
+                        </div>
+                        <p class="staff-note">They get an email to set a password, then log in at the usual admin page. Staff can only edit their own profile on the <a href="team.html" target="_blank" rel="noopener">Team page</a>.</p>
+                        <button type="submit" class="submit-btn">Send invite</button>
+                    </form>
+                </details>
+
+                <p class="list-title">Team</p>
+                <div class="table-wrap">
+                    <table class="donations-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Page</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-list">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading staff...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
+        </details>
 
-            <form id="staff-invite-form" class="staff-invite">
-                <div class="input-group">
-                    <label for="staff-email">Email</label>
-                    <input type="email" id="staff-email" required autocomplete="off">
-                </div>
-                <div class="input-group">
-                    <label for="staff-name">Full name</label>
-                    <input type="text" id="staff-name" maxlength="120" required>
-                </div>
-                <div class="input-group">
-                    <label for="staff-role">Role</label>
-                    <input type="text" id="staff-role" maxlength="120" placeholder="e.g. Programmes coordinator">
-                </div>
-                <button type="submit" class="submit-btn">Send invite</button>
-            </form>
-            <p class="staff-note">They get an email to set a password, then log in at the usual admin page. Staff can only edit their own profile on the Team page. They cannot see or change anything else.</p>
-
-            <div class="table-wrap">
-                <table class="donations-table">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Role</th>
-                            <th>Page</th>
-                            <th>Status</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody id="staff-list">
-                        <tr>
-                            <td colspan="5" class="empty-state">Loading staff...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </div>
-
-
-
-
-    </div>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script src="js/config.js"></script>
-  <script src="js/supabase.js"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/image-compress.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/gallery.js"></script>

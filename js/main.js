@@ -605,3 +605,146 @@ function showContactFeedback(type, message) {
     }, 6000);
   }
 }
+
+// ================= ROTATING HERO =================
+// Cross-fades the hero photo and headline every few seconds.
+// Later photos are only fetched just before they're shown.
+
+(function heroRotator() {
+
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  const text = document.getElementById('hero-text');
+  const kicker = document.getElementById('hero-kicker');
+  const title = document.getElementById('hero-title');
+  const dotsWrap = document.getElementById('hero-dots');
+
+  if (slides.length < 2 || !text) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let timer = null;
+
+  const loadSlide = (slide) => {
+    if (slide && slide.dataset.bg && !slide.style.backgroundImage) {
+      slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
+      if (slide.dataset.pos) slide.style.backgroundPosition = slide.dataset.pos;
+    }
+  };
+
+  const dots = slides.map((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Show photo ${i + 1}`);
+    dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    dot.addEventListener('click', () => { show(i); restart(); });
+    dotsWrap && dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  function show(index) {
+    if (index === current) return;
+    const next = slides[index];
+    loadSlide(next);
+    loadSlide(slides[(index + 1) % slides.length]);
+
+    slides[current].classList.remove('is-active');
+    next.classList.add('is-active');
+    dots.forEach((d, i) => d.setAttribute('aria-selected', i === index ? 'true' : 'false'));
+
+    text.classList.add('is-changing');
+    setTimeout(() => {
+      kicker.innerHTML = next.dataset.kicker;
+      title.innerHTML = next.dataset.title;
+      text.classList.remove('is-changing');
+    }, prefersReduced ? 0 : 400);
+
+    current = index;
+  }
+
+  function restart() {
+    clearInterval(timer);
+    if (prefersReduced) return;
+    timer = setInterval(() => {
+      if (!document.hidden) show((current + 1) % slides.length);
+    }, 6500);
+  }
+
+  // fetch the second photo once the page has settled
+  window.addEventListener('load', () => loadSlide(slides[1]));
+  restart();
+
+})();
+
+
+// ================= TESTIMONIALS SCROLLER =================
+
+(function testimonialScroller() {
+
+  const track = document.getElementById('testimonials-container');
+  const prev = document.getElementById('testimonials-prev');
+  const next = document.getElementById('testimonials-next');
+
+  if (!track) return;
+
+  const step = () => {
+    const card = track.firstElementChild;
+    return card ? card.getBoundingClientRect().width + 20 : track.clientWidth;
+  };
+
+  const go = (dir) => {
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+    if (dir > 0 && atEnd) {
+      track.scrollTo({ left: 0 });
+    } else {
+      track.scrollBy({ left: dir * step() });
+    }
+  };
+
+  prev && prev.addEventListener('click', () => { go(-1); pause(); });
+  next && next.addEventListener('click', () => { go(1); pause(); });
+
+  // gentle auto-advance; stops while someone is hovering, touching or has just clicked
+  let paused = false;
+  let resumeTimer = null;
+
+  function pause() {
+    paused = true;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { paused = false; }, 10000);
+  }
+
+  track.addEventListener('mouseenter', () => { paused = true; clearTimeout(resumeTimer); });
+  track.addEventListener('mouseleave', () => { paused = false; });
+  track.addEventListener('touchstart', pause, { passive: true });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (!paused && !document.hidden && track.scrollWidth > track.clientWidth + 8) go(1);
+    }, 5000);
+  }
+
+})();
+
+
+// ================= HIDDEN ADMIN ENTRY =================
+// Tap the logo in the footer 5 times within 3 seconds to open the admin login.
+
+(function adminTap() {
+
+  const target = document.querySelector('.footer-brand img');
+  if (!target) return;
+
+  let taps = [];
+
+  target.addEventListener('click', () => {
+    const now = Date.now();
+    taps = taps.filter((t) => now - t < 3000);
+    taps.push(now);
+    if (taps.length >= 5) {
+      taps = [];
+      window.location.href = 'rhema-admin.html';
+    }
+  });
+
+})();

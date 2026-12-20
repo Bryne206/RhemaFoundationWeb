@@ -18,6 +18,9 @@ async function loadStaff() {
         return;
     }
 
+    const badge = document.getElementById('staff-badge');
+    if (badge) badge.textContent = `${data.filter((m) => m.active).length} active`;
+
     if (!data.length) {
         tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No staff yet. Invite someone above.</td></tr>`;
         return;
