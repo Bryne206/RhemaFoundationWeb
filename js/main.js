@@ -494,16 +494,23 @@ if (contactForm) {
 
     try {
 
-      const response = await fetch('https://formspree.io/f/xnjrrkoj', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: name, email, message })
-      });
+      // Save the message in Supabase so it shows in the dashboard.
+      const { error } = await supabaseClient
+        .from('contact_messages')
+        .insert([{ name, email, message }]);
 
-      if (response.ok) {
+      // Keep the Formspree email notification as a best-effort extra.
+      fetch('https://formspree.io/f/xnjrrkoj', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ username: name, email, message })
+      }).catch(() => {});
+
+      if (!error) {
         showContactFeedback('success', 'Thanks, your message is on its way. We\'ll reply soon.');
         contactForm.reset();
       } else {
+        console.error('Contact form error:', error);
         showContactFeedback('error', 'That didn\'t go through. Please try again, or call us.');
       }
 

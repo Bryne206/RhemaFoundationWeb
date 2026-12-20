@@ -358,6 +358,25 @@ ADMIN DASHBOARD
             font-weight: 600;
         }
 
+        .message-row.unread td {
+            font-weight: 600;
+        }
+
+        .message-text {
+            white-space: pre-wrap;
+            max-width: 480px;
+        }
+
+        .msg-btn {
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            margin: 2px;
+        }
+
         .empty-state {
             text-align: center;
             padding: 40px;
@@ -497,6 +516,7 @@ ADMIN DASHBOARD
             <li><a href="#testimonials-section">💬 Testimonials</a></li>
             <li><a href="#blogs-section">📝 Blogs</a></li>
             <li><a href="#donations-section">💰 Donations</a></li>
+            <li><a href="#messages-section">✉️ Messages</a></li>
             <li><a href="#gallery-section">📷 Gallery</a></li>
         </ul>
         <button class="logout-btn" id="logout-btn">Logout</button>
@@ -627,6 +647,35 @@ ADMIN DASHBOARD
                     <tbody id="donations-list">
                         <tr>
                             <td colspan="6" class="empty-state">Loading donations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONTACT MESSAGES ================= -->
+        <div class="section-full" id="messages-section">
+
+            <div class="donations-header">
+                <h2>✉️ Messages</h2>
+                <div class="total-raised" id="unread-badge">Loading...</div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="donations-table">
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>Message</th>
+                            <th>Received</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="messages-list">
+                        <tr>
+                            <td colspan="4" class="empty-state">Loading messages...</td>
                         </tr>
                     </tbody>
                 </table>

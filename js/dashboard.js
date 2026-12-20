@@ -10,7 +10,21 @@ async function checkAuth() {
     const { data } = await supabaseClient.auth.getUser();
     if (!data.user) {
         window.location.href = 'admin.html';
+        return;
     }
+
+    // Only accounts listed in public.admins may use the dashboard.
+    const { data: isAdmin, error } = await supabaseClient.rpc('is_admin');
+    if (error || !isAdmin) {
+        await supabaseClient.auth.signOut();
+        window.location.href = 'admin.html?denied=1';
+    }
+}
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
 }
 
 checkAuth();
@@ -63,7 +77,7 @@ async function loadStats() {
     set('stat-gallery', gallery.count ?? '—');
     set('stat-donations', donations.data?.length ?? '—');
 
-    const total = donations.data?.reduce((sum, d) => sum + (d.amount || 0), 0) ?? 0;
+    const total = donations.data?.reduce((sum, d) => sum + Number(d.amount || 0), 0) ?? 0;
     set('stat-raised', 'GHS ' + total.toLocaleString());
 }
 
@@ -93,16 +107,16 @@ async function loadDonations() {
         return;
     }
 
-    const total = data.reduce((sum, d) => sum + (d.amount || 0), 0);
+    const total = data.reduce((sum, d) => sum + Number(d.amount || 0), 0);
     badge.textContent = `Total Raised: GHS ${total.toLocaleString()}`;
 
     tbody.innerHTML = data.map((d, i) => `
         <tr>
             <td>${i + 1}</td>
-            <td>${d.donor_email}</td>
+            <td>${escapeHtml(d.donor_email)}</td>
             <td><strong>GHS ${d.amount}</strong></td>
-            <td style="font-size:12px;color:#888;">${d.reference}</td>
-            <td><span class="status-badge">${d.status}</span></td>
+            <td style="font-size:12px;color:#888;">${escapeHtml(d.reference)}</td>
+            <td><span class="status-badge">${escapeHtml(d.status)}</span></td>
             <td>${new Date(d.created_at).toLocaleDateString('en-GB', {
         day: 'numeric', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit'
@@ -112,6 +126,68 @@ async function loadDonations() {
 }
 
 loadDonations();
+
+
+// ================= CONTACT MESSAGES =================
+
+const dateFormat = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+
+async function loadMessages() {
+
+    const { data, error } = await supabaseClient
+        .from('contact_messages')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+    const tbody = document.getElementById('messages-list');
+    const badge = document.getElementById('unread-badge');
+
+    if (error) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">Could not load messages.</td></tr>`;
+        badge.textContent = 'Unread: —';
+        return;
+    }
+
+    badge.textContent = `Unread: ${data.filter((m) => !m.is_read).length}`;
+
+    if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">No messages yet.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = data.map((m) => `
+        <tr class="message-row ${m.is_read ? '' : 'unread'}">
+            <td>${escapeHtml(m.name)}<br>
+                <a href="mailto:${encodeURIComponent(m.email)}" style="font-size:12px;">${escapeHtml(m.email)}</a></td>
+            <td class="message-text">${escapeHtml(m.message)}</td>
+            <td style="font-size:12px;color:#888;">${new Date(m.created_at).toLocaleDateString('en-GB', dateFormat)}</td>
+            <td>
+                <button class="msg-btn" onclick="toggleMessageRead(${m.id}, ${!m.is_read})">${m.is_read ? 'Mark unread' : 'Mark read'}</button>
+                <button class="msg-btn" onclick="deleteMessage(${m.id})">Delete</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function toggleMessageRead(id, isRead) {
+    const { error } = await supabaseClient
+        .from('contact_messages').update({ is_read: isRead }).eq('id', id);
+    if (error) { alert('Could not update message.'); return; }
+    loadMessages();
+}
+
+async function deleteMessage(id) {
+    if (!confirm('Delete this message?')) return;
+    const { error } = await supabaseClient
+        .from('contact_messages').delete().eq('id', id);
+    if (error) { alert('Could not delete message.'); return; }
+    loadMessages();
+}
+
+window.toggleMessageRead = toggleMessageRead;
+window.deleteMessage = deleteMessage;
+
+loadMessages();
 
 
 // ================= ADD / EDIT TESTIMONIAL =================

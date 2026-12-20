@@ -109,6 +109,20 @@ const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
 ---
 
+# 🗄 Database and security
+
+The schema and Row Level Security rules live in `supabase/migrations/`.
+
+- **Admins**: only accounts listed in `public.admins` can edit content or see donations and messages. To add one, create the user in Supabase Auth, then run:
+  ```sql
+  insert into public.admins (user_id) select id from auth.users where email = 'person@example.com';
+  ```
+  Keep public sign-ups turned off in Supabase Auth settings.
+- **Donations** are recorded only by the `verify-payment` edge function, which checks each payment with Paystack first. It needs the `PAYSTACK_SECRET_KEY` secret.
+- **Contact messages** are saved to `public.contact_messages` and shown in the dashboard. Formspree still sends an email copy.
+
+---
+
 # 🚀 Deployment
 
 ## Frontend
