@@ -22,6 +22,12 @@ const loginForm = document.getElementById('login-form');
 
 const errorMessage = document.getElementById('error-message');
 
+if (new URLSearchParams(window.location.search).has('denied')) {
+
+    errorMessage.innerText = 'This account does not have admin access.';
+
+}
+
 loginForm.addEventListener('submit', async (e) => {
 
     e.preventDefault();

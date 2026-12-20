@@ -87,21 +87,17 @@ document.addEventListener('DOMContentLoaded', () => {
       // ================= PAYMENT SUCCESS =================
 
       callback: function (response) {
-        supabaseClient
-          .from('donations')
-          .insert([{
-            donor_email: email,
-            amount: finalAmount,
-            reference: response.reference,
-            status: 'success'
-          }])
-          .then(({ error }) => {
-            if (error) {
-              console.error('Supabase error:', error);
+        // The server confirms the payment with Paystack and records it.
+        supabaseClient.functions
+          .invoke('verify-payment', { body: { reference: response.reference } })
+          .then(({ data, error }) => {
+            closeDonateModal();
+            if (error || !data?.ok) {
+              console.error('Payment verification failed:', error || data);
+              showSuccessMessage(finalAmount, response.reference, true);
               return;
             }
-            closeDonateModal();
-            showSuccessMessage(email, finalAmount, response.reference);
+            showSuccessMessage(data.amount, data.reference, false);
           });
       },
 
@@ -117,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ================= SUCCESS MESSAGE =================
 
-  function showSuccessMessage(email, amount, reference) {
+  function showSuccessMessage(amount, reference, unverified) {
 
     const modal = document.createElement('div');
 
@@ -147,6 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <p style="color: #3c4758; line-height: 1.7; margin-bottom: 8px;">
           We've received your gift of <strong>GHS ${amount}</strong>.
         </p>
+        ${unverified ? `<p style="font-size: 0.9rem; color: #3c4758; line-height: 1.6; margin-bottom: 8px;">
+          We're still confirming it with Paystack. If you don't get a receipt by email, contact us with the reference below.
+        </p>` : ''}
         <p style="font-size: 0.85rem; color: #667085; margin-bottom: 24px;">
           Reference: ${reference}
         </p>
