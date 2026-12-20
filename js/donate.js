@@ -175,4 +175,10 @@ document.addEventListener('DOMContentLoaded', () => {
   window.closeDonateModal = closeDonateModal;
   window.launchPaystack = launchPaystack;
 
+  // The app's Donate shortcut opens the homepage at #donate.
+  if (location.hash === '#donate') {
+    openDonateModal();
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
 });

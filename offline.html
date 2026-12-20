@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14233a">
+  <title>You are offline · Rhema Foundation</title>
+  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
+  <style>
+    html { touch-action: manipulation; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      background: #f8f5ef; color: #14233a;
+      font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 24px; box-sizing: border-box;
+    }
+    main { max-width: 360px; text-align: left; }
+    img { width: 56px; height: 56px; }
+    h1 { font-size: 1.5rem; margin: 18px 0 8px; padding-left: 12px; border-left: 4px solid #1d6fd6; }
+    p { color: #667085; line-height: 1.6; margin: 0 0 22px; }
+    button {
+      font: inherit; font-weight: 600; color: #fff; background: #1d6fd6;
+      border: 0; border-radius: 8px; padding: 11px 20px; cursor: pointer;
+    }
+    button:hover { background: #1558ad; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/icons/rhemalogo.png" alt="Rhema Foundation">
+    <h1>No connection</h1>
+    <p>This page needs the internet. Check your data or Wi-Fi, then try again.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>
