@@ -212,7 +212,7 @@
         <img src="assets/icons/rhemalogo.png" alt="">
         <div>
             <strong>Rhema staff</strong>
-            <small>Your profile, posts and photos</small>
+            <small>Your public profile</small>
         </div>
         <span class="spacer"></span>
         <a id="view-page-link" href="team.html" target="_blank" rel="noopener">My page</a>
@@ -253,53 +253,6 @@
             </div>
         </details>
 
-        <!-- POSTS -->
-        <details id="posts-section">
-            <summary>My blog posts <span class="count" id="posts-count">0</span></summary>
-            <div class="panel">
-                <h3 id="post-form-title">New post</h3>
-                <form id="post-form">
-                    <label for="post-title">Title</label>
-                    <input type="text" id="post-title" maxlength="200" required>
-
-                    <label for="post-content">Story</label>
-                    <textarea id="post-content" required></textarea>
-
-                    <label for="post-image">Cover photo</label>
-                    <input type="file" id="post-image" accept="image/*">
-                    <p class="hint" id="post-image-hint">Needed for a new post.</p>
-
-                    <div class="row">
-                        <button class="btn" type="submit" id="post-submit">Publish</button>
-                        <button class="btn btn-plain" type="button" id="post-cancel" hidden>Cancel edit</button>
-                    </div>
-                </form>
-
-                <h3>Published</h3>
-                <div id="post-list"><p class="empty">Loading…</p></div>
-            </div>
-        </details>
-
-        <!-- GALLERY -->
-        <details id="gallery-section">
-            <summary>My gallery photos <span class="count" id="gallery-count">0</span></summary>
-            <div class="panel">
-                <form id="gallery-form">
-                    <label for="gallery-title">Caption</label>
-                    <input type="text" id="gallery-title" maxlength="200" required>
-
-                    <label for="gallery-image">Photo</label>
-                    <input type="file" id="gallery-image" accept="image/*" required>
-
-                    <div class="row">
-                        <button class="btn" type="submit">Add to gallery</button>
-                    </div>
-                </form>
-
-                <h3>Added by you</h3>
-                <div id="gallery-list"><p class="empty">Loading…</p></div>
-            </div>
-        </details>
     </main>
 
     <div class="toast" id="toast" role="status"></div>

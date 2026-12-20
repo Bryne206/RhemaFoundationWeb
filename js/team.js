@@ -56,7 +56,7 @@ async function loadMember() {
 
   const { data: m } = await supabaseClient
     .from('staff')
-    .select('user_id, slug, full_name, role_title, photo_url, bio')
+    .select('slug, full_name, role_title, photo_url, bio')
     .eq('slug', slug)
     .eq('active', true)
     .maybeSingle();
@@ -82,37 +82,6 @@ async function loadMember() {
   }
   document.getElementById('member').hidden = false;
 
-  const { data: posts } = await supabaseClient
-    .from('blogs')
-    .select('id, title, content, image_url, created_at')
-    .eq('author_id', m.user_id)
-    .order('created_at', { ascending: false })
-    .limit(6);
-
-  if (!posts || !posts.length) return;
-
-  document.getElementById('member-posts').hidden = false;
-  document.getElementById('member-post-list').innerHTML = posts.map((p, i) => `
-    <div class="blog-card">
-      <img loading="lazy" decoding="async" src="${esc(p.image_url)}" alt="${esc(p.title)}">
-      <div class="blog-content">
-        <h3>${esc((p.title || '').substring(0, 55))}</h3>
-        <p>${esc((p.content || '').substring(0, 110).trim())}…</p>
-        <button class="read-more-btn" data-i="${i}">Read the story &rarr;</button>
-      </div>
-    </div>
-  `).join('');
-
-  document.querySelectorAll('#member-post-list .read-more-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const p = posts[Number(btn.dataset.i)];
-      document.getElementById('modal-title').textContent = p.title;
-      document.getElementById('modal-content').textContent = p.content;
-      document.getElementById('modal-image').src = p.image_url;
-      document.getElementById('modal-author').textContent = 'By ' + m.full_name;
-      document.getElementById('blog-modal').style.display = 'flex';
-    });
-  });
 }
 
 if (document.getElementById('team-grid')) loadTeam();

@@ -109,14 +109,6 @@
   margin-top: 12px;
 }
 
-.member-posts {
-  margin-top: 64px;
-}
-
-.member-posts .section-title {
-  margin-bottom: 28px;
-}
-
 @media (max-width: 760px) {
   .member {
     grid-template-columns: 1fr;

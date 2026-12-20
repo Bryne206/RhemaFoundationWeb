@@ -322,13 +322,7 @@ function escapeHtmlText(value) {
   }[c]));
 }
 
-let staffBySlugId = {};
-
 async function loadBlogs() {
-
-  const { data: staffRows } = await supabaseClient
-    .from('staff').select('user_id, slug, full_name');
-  staffBySlugId = Object.fromEntries((staffRows || []).map((m) => [m.user_id, m]));
 
   const { data, error } =
     await supabaseClient
@@ -366,15 +360,12 @@ async function loadBlogs() {
 
     container.innerHTML = '';
 
-    // Staff write posts now, so everything from the database is escaped,
+    // Everything from the database is escaped,
     // and the full post is passed to the modal by index, not inline in HTML.
     window.__blogPosts = data;
 
     container.innerHTML = data.map((blog, i) => {
-      const author = staffBySlugId[blog.author_id];
-      const byline = author
-        ? `By <a href="staff-member.html?s=${encodeURIComponent(author.slug)}">${escapeHtmlText(author.full_name)}</a>`
-        : `By ${escapeHtmlText(blog.author)}`;
+      const byline = `By ${escapeHtmlText(blog.author)}`;
       return `
         <div class="blog-card">
           <img loading="lazy" decoding="async"
@@ -514,8 +505,7 @@ function closeBlogModal() {
 function openBlogPost(i) {
   const blog = (window.__blogPosts || [])[i];
   if (!blog) return;
-  const author = staffBySlugId[blog.author_id];
-  openBlogModal(blog.title, blog.content, blog.image_url, author ? author.full_name : blog.author);
+  openBlogModal(blog.title, blog.content, blog.image_url, blog.author);
 }
 
 window.openBlogModal = openBlogModal;
