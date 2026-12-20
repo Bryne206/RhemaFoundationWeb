@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.cssText = `
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(14,24,40,0.7);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -134,33 +134,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     modal.innerHTML = `
       <div style="
-        background: white;
-        border-radius: 20px;
-        padding: 50px 40px;
-        max-width: 480px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 40px 32px 32px;
+        max-width: 440px;
         width: 100%;
-        text-align: center;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        text-align: left;
+        font-family: 'DM Sans', system-ui, sans-serif;
+        color: #14233a;
       ">
-        <div style="font-size: 3.5rem; margin-bottom: 20px;">🙏</div>
-        <h2 style="font-size: 1.8rem; color: #07101f; margin-bottom: 15px;">Thank You!</h2>
-        <p style="color: #555; line-height: 1.8; margin-bottom: 10px;">
-          Your donation of <strong>GHS ${amount}</strong> has been received.
+        <h2 style="font-family: 'Fraunces', Georgia, serif; font-size: 1.7rem; font-weight: 600; margin-bottom: 12px;">Thank you.</h2>
+        <p style="color: #3c4758; line-height: 1.7; margin-bottom: 8px;">
+          We've received your gift of <strong>GHS ${amount}</strong>.
         </p>
-        <p style="font-size: 0.85rem; color: #999; margin-bottom: 30px;">
+        <p style="font-size: 0.85rem; color: #667085; margin-bottom: 24px;">
           Reference: ${reference}
         </p>
         <button
           onclick="this.closest('div').parentElement.remove()"
           style="
-            padding: 14px 40px;
+            padding: 12px 28px;
             border: none;
-            border-radius: 40px;
-            background: linear-gradient(135deg, #2DA8FF, #0057C8);
-            color: white;
+            border-radius: 999px;
+            background: #1d6fd6;
+            color: #fff;
             cursor: pointer;
-            font-size: 1rem;
-            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-family: inherit;
           "
         >Close</button>
       </div>

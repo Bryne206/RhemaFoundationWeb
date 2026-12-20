@@ -77,86 +77,16 @@ window.addEventListener(
 revealSections();
 
 
-// ================= NAVBAR SCROLL EFFECT =================
+// ================= HEADER BORDER ON SCROLL =================
 
-const navbar =
-  document.querySelector('.navbar');
+const siteHeader =
+  document.querySelector('.site-header');
 
 window.addEventListener('scroll', () => {
 
-  if (!navbar) return;
+  if (!siteHeader) return;
 
-  if (window.scrollY > 50) {
-
-    navbar.style.background =
-      'rgba(0,0,0,0.95)';
-
-    navbar.style.padding =
-      '15px 8%';
-
-  }
-
-  else {
-
-    navbar.style.background =
-      'rgba(0,0,0,0.5)';
-
-    navbar.style.padding =
-      '20px 8%';
-
-  }
-
-});
-
-
-// ================= BUTTON RIPPLE EFFECT =================
-
-const buttons =
-  document.querySelectorAll('button');
-
-buttons.forEach((button) => {
-
-  button.addEventListener(
-    'click',
-    function (e) {
-
-      const circle =
-        document.createElement('span');
-
-      const diameter = Math.max(
-        button.clientWidth,
-        button.clientHeight
-      );
-
-      const radius =
-        diameter / 2;
-
-      circle.style.width =
-        circle.style.height =
-        `${diameter}px`;
-
-      circle.style.left =
-        `${e.clientX - button.offsetLeft - radius}px`;
-
-      circle.style.top =
-        `${e.clientY - button.offsetTop - radius}px`;
-
-      circle.classList.add('ripple');
-
-      const ripple =
-        button.getElementsByClassName(
-          'ripple'
-        )[0];
-
-      if (ripple) {
-
-        ripple.remove();
-
-      }
-
-      button.appendChild(circle);
-
-    });
+  siteHeader.classList.toggle('scrolled', window.scrollY > 20);
 
 });
 
@@ -209,68 +139,11 @@ window.addEventListener('scroll', () => {
 });
 
 
-// ================= COUNT-UP ANIMATION =================
+// ================= FOOTER YEAR =================
 
-const counters =
-  document.querySelectorAll(
-    '.impact-card h2'
-  );
+const yearEl = document.getElementById('year');
 
-const speed = 200;
-
-counters.forEach((counter) => {
-
-  const animate = () => {
-
-    const value =
-      parseInt(counter.innerText);
-
-    const data =
-      +counter.getAttribute(
-        'data-target'
-      );
-
-    const suffix =
-      counter.getAttribute(
-        'data-suffix'
-      ) || '+';
-
-    const time =
-      data / speed;
-
-    if (value < data) {
-
-      counter.innerText =
-        Math.ceil(value + time)
-        + suffix;
-
-      setTimeout(
-        animate,
-        20
-      );
-
-    }
-
-    else {
-
-      counter.innerText =
-        data + suffix;
-
-    }
-
-  };
-
-  const suffix =
-    counter.getAttribute(
-      'data-suffix'
-    ) || '+';
-
-  counter.innerText =
-    '0' + suffix;
-
-  animate();
-
-});
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 
 // ================= IMAGE LIGHTBOX =================
@@ -447,10 +320,10 @@ async function loadBlogs() {
 
             <h3>${blog.title.substring(0, 55)}</h3>
 
-            <p>${blog.content.substring(0, 100)}...</p>
+            <p>${blog.content.substring(0, 110).trim()}…</p>
 
             <div class="blog-author">
-              ${blog.author}
+              By ${blog.author}
             </div>
 
             <button
@@ -460,11 +333,8 @@ async function loadBlogs() {
                 ${JSON.stringify(blog.content)},
                 ${JSON.stringify(blog.image_url)},
                 ${JSON.stringify(blog.author)}
-              )'
-              style="margin-top:12px; background:#0057C8; padding:10px 18px;
-                     border-radius:10px; color:white; border:none;
-                     cursor:pointer; font-family:inherit; font-size:0.85rem;">
-              Read More
+              )'>
+              Read the story &rarr;
             </button>
 
           </div>
@@ -631,17 +501,17 @@ if (contactForm) {
       });
 
       if (response.ok) {
-        showContactFeedback('success', '✅ Message sent! We\'ll get back to you soon.');
+        showContactFeedback('success', 'Thanks, your message is on its way. We\'ll reply soon.');
         contactForm.reset();
       } else {
-        showContactFeedback('error', '❌ Something went wrong. Please try again.');
+        showContactFeedback('error', 'That didn\'t go through. Please try again, or call us.');
       }
 
     } catch (err) {
-      showContactFeedback('error', '❌ Network error. Please check your connection.');
+      showContactFeedback('error', 'We couldn\'t reach the server. Check your connection and try again.');
     }
 
-    btn.textContent = 'Send Message';
+    btn.textContent = 'Send message';
     btn.disabled = false;
     btn.style.opacity = '1';
 
@@ -657,7 +527,7 @@ function showContactFeedback(type, message) {
   feedback.style.display = 'block';
   feedback.style.marginTop = '15px';
   feedback.style.padding = '14px 18px';
-  feedback.style.borderRadius = '12px';
+  feedback.style.borderRadius = '8px';
   feedback.style.fontSize = '0.9rem';
   feedback.style.fontWeight = '500';
   feedback.style.transition = 'all 0.3s ease';
