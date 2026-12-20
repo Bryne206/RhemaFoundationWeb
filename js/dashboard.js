@@ -36,6 +36,7 @@ checkAuth();
 
 // Open every dropdown that wraps an element, so an edit form is visible.
 function openPanelFor(id) {
+    if (window.showViewFor) window.showViewFor(document.getElementById(id));
     let el = document.getElementById(id);
     while (el) {
         if (el.tagName === 'DETAILS') el.open = true;
@@ -321,7 +322,7 @@ async function editTestimonial(id) {
     document.querySelector('#testimonial-form .submit-btn').innerText = 'Update Testimonial';
 
     openPanelFor('testimonial-form');
-    document.getElementById('testimonials-section').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('testimonial-form').scrollIntoView({ behavior: 'smooth' });
 }
 
 
@@ -448,7 +449,7 @@ async function editBlog(id) {
     document.querySelector('#blog-form .submit-btn').innerText = 'Update Blog';
 
     openPanelFor('blog-form');
-    document.getElementById('blogs-section').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('blog-form').scrollIntoView({ behavior: 'smooth' });
 }
 
 
