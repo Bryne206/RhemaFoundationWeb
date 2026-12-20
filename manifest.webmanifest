@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Rhema Foundation",
+  "short_name": "Rhema",
+  "description": "News, photos and giving for Rhema Foundation, Kumasi.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f5ef",
+  "theme_color": "#14233a",
+  "lang": "en",
+  "categories": ["charity", "news"],
+  "icons": [
+    { "src": "/assets/icons/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icons/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Donate", "url": "/?source=app#donate", "icons": [{ "src": "/assets/icons/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Stories", "url": "/?source=app#blogs", "icons": [{ "src": "/assets/icons/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
