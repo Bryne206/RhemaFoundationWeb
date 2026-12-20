@@ -56,10 +56,28 @@
   <!-- ================= HERO ================= -->
 
   <section class="hero" id="home">
-    <div class="hero-inner">
-      <p class="kicker">Kumasi, Ghana</p>
 
-      <h1>School books, clean water and a fair start for families who need&nbsp;one.</h1>
+    <!-- Rotating background photos; main.js cycles through them. -->
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide is-active" style="background-image:url('assets/images/rhemabanner.webp')"
+        data-kicker="Kumasi, Ghana"
+        data-title="School books, clean water and a fair start for families who need&nbsp;one."></div>
+      <div class="hero-slide" data-bg="assets/images/boreholerhema.webp" data-pos="center 35%"
+        data-kicker="Community development"
+        data-title="Clean water that a whole community can rely&nbsp;on."></div>
+      <div class="hero-slide" data-bg="assets/images/rhemaskills.webp"
+        data-kicker="Women&rsquo;s empowerment"
+        data-title="Skills training that gives women a trade of their&nbsp;own."></div>
+      <div class="hero-slide" data-bg="assets/images/inclass.webp"
+        data-kicker="Education support"
+        data-title="Helping children stay in class and keep&nbsp;up."></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-text" id="hero-text">
+        <p class="kicker" id="hero-kicker">Kumasi, Ghana</p>
+        <h1 id="hero-title">School books, clean water and a fair start for families who need&nbsp;one.</h1>
+      </div>
 
       <p class="hero-lede">
         We run school support, health outreach, food drives and skills training in
@@ -70,6 +88,8 @@
         <button class="btn btn-solid" onclick="openDonateModal()">Give to Rhema</button>
         <a class="btn btn-ghost" href="#programs">See what we do</a>
       </div>
+
+      <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Hero photos"></div>
     </div>
   </section>
 
@@ -230,12 +250,16 @@
 
   <section class="testimonials section">
 
-    <div class="section-head reveal">
+    <div class="section-head section-head-row reveal">
       <h2 class="section-title">In their words</h2>
+      <div class="scroll-controls">
+        <button class="scroll-btn" id="testimonials-prev" aria-label="Previous testimonial">&larr;</button>
+        <button class="scroll-btn" id="testimonials-next" aria-label="Next testimonial">&rarr;</button>
+      </div>
     </div>
 
     <!-- Skeleton cards show while Supabase loads; main.js replaces them. -->
-    <div class="testimonial-grid" id="testimonials-container">
+    <div class="testimonial-track" id="testimonials-container">
 
       <div class="skeleton-card">
         <div class="skeleton skeleton-line" style="width:90%"></div>
