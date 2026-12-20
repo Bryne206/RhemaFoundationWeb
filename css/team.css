@@ -119,3 +119,172 @@
     max-width: 220px;
   }
 }
+
+/* ---------- Likes ---------- */
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.like-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.like-btn:hover {
+  border-color: var(--orange);
+}
+
+.like-btn[aria-pressed="true"] {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.like-btn[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.like-btn:disabled {
+  opacity: 0.6;
+}
+
+.like-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.like-btn[aria-pressed="true"] .like-count {
+  color: inherit;
+}
+
+.team-likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.team-likes svg {
+  fill: var(--orange);
+}
+
+/* ---------- Personal gallery ---------- */
+
+.member-gallery {
+  margin-top: 64px;
+}
+
+.member-gallery .section-title {
+  margin-bottom: 24px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.photo-tile {
+  position: relative;
+  aspect-ratio: 1;
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper-2);
+  cursor: zoom-in;
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.photo-tile img.loaded {
+  opacity: 1;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 24, 40, 0.92);
+  padding: 24px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox figure {
+  max-width: min(1000px, 100%);
+  text-align: center;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 80vh;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox figcaption {
+  margin-top: 12px;
+  color: #d8dee8;
+  font-size: 0.92rem;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lightbox-close {
+  top: 14px;
+  right: 18px;
+  font-size: 2.2rem;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 3rem;
+  padding: 10px 14px;
+}
+
+.lightbox-nav.prev { left: 4px; }
+.lightbox-nav.next { right: 4px; }
+
+@media (max-width: 760px) {
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+}

@@ -54,10 +54,30 @@
         <p class="kicker member-role" id="member-role"></p>
         <h1 id="member-name"></h1>
         <div class="member-bio" id="member-bio"></div>
+        <button class="like-btn" id="like-btn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+          <span id="like-label">Like</span>
+          <span class="like-count" id="like-count">0</span>
+        </button>
       </div>
     </article>
 
     <p class="team-empty" id="member-status">Loading…</p>
+
+    <section class="member-gallery" id="member-gallery" hidden>
+      <h2 class="section-title">Photos</h2>
+      <div class="photo-grid" id="photo-grid"></div>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+      <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <figure>
+        <img id="lightbox-img" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+    </div>
 
   </main>
 
