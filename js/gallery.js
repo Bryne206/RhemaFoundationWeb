@@ -21,12 +21,12 @@ async function loadGallery() {
   container.innerHTML = data.map(item => `
     <div class="gallery-card">
       <img
-        src="${item.image_url}"
-        alt="${item.title}"
+        src="${escapeHtml(item.image_url)}"
+        alt="${escapeHtml(item.title)}"
         loading="lazy"
         decoding="async"
       >
-      <h3>${item.title}</h3>
+      <h3>${escapeHtml(item.title)}</h3>
       <button
         onclick="deleteGallery(${item.id})"
         class="delete-btn"

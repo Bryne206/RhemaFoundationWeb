@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <script>
-    // Password reset links can land on the homepage; send them to the admin page.
-    if (/type=recovery|error_code=/.test(location.hash)) {
+    // Password reset and staff invite links can land on the homepage; send them to the admin page.
+    if (/type=recovery|type=invite|error_code=/.test(location.hash)) {
       location.replace('rhema-admin.html' + location.hash);
     }
   </script>
@@ -40,6 +40,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#programs">Our work</a></li>
+        <li><a href="team.html">Team</a></li>
         <li><a href="#gallery">Photos</a></li>
         <li><a href="#blogs">News</a></li>
         <li><a href="#contact">Contact</a></li>

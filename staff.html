@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Rhema · Staff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+            background: #f8f5ef;
+            color: #14233a;
+            line-height: 1.5;
+        }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            background: #14233a;
+            color: #fff;
+        }
+
+        .bar img { width: 34px; height: 34px; }
+        .bar strong { font-weight: 600; }
+        .bar small { display: block; color: #b8c2d3; font-size: 12px; }
+        .bar .spacer { flex: 1; }
+
+        .bar button,
+        .bar a {
+            background: none;
+            border: 1px solid #3c4f6d;
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 20px 14px 60px;
+        }
+
+        .hello { margin: 6px 4px 18px; color: #3c4758; font-size: 14px; }
+
+        details {
+            background: #fff;
+            border: 1px solid #e2dbcf;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 15px 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        summary::after {
+            content: '';
+            margin-left: auto;
+            width: 9px;
+            height: 9px;
+            border-right: 2px solid #667085;
+            border-bottom: 2px solid #667085;
+            transform: rotate(45deg);
+            transition: transform 0.2s;
+        }
+
+        details[open] summary::after { transform: rotate(-135deg); }
+
+        summary .count {
+            font-weight: 500;
+            font-size: 12px;
+            color: #667085;
+            background: #efe9df;
+            border-radius: 999px;
+            padding: 1px 9px;
+        }
+
+        .panel {
+            padding: 4px 18px 18px;
+            border-top: 1px solid #efe9df;
+        }
+
+        .panel h3 { font-size: 14px; margin: 16px 0 10px; }
+
+        label { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 5px; }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d9d2c5;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        textarea { min-height: 120px; resize: vertical; }
+
+        input:focus, textarea:focus { outline: 2px solid #1d6fd6; outline-offset: -1px; border-color: transparent; }
+
+        input[type="file"] { font-size: 13px; }
+
+        .hint { font-size: 12px; color: #667085; margin-top: 4px; }
+
+        .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            background: #1d6fd6;
+            color: #fff;
+        }
+
+        .btn:disabled { opacity: 0.6; cursor: default; }
+        .btn-plain { background: #fff; color: #14233a; border: 1px solid #d9d2c5; }
+        .btn-small { padding: 5px 10px; font-size: 12px; }
+        .btn-danger { background: #fff; color: #b42318; border: 1px solid #f1c4bf; }
+
+        .profile-top { display: flex; gap: 14px; align-items: center; margin-top: 14px; }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #efe9df;
+            flex-shrink: 0;
+        }
+
+        .item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid #efe9df;
+        }
+
+        .item:first-child { border-top: none; }
+
+        .item img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .item .text { flex: 1; min-width: 0; }
+        .item .title { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .item .meta { font-size: 12px; color: #667085; }
+        .item .actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+        .empty { font-size: 13px; color: #667085; padding: 8px 0; }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 20px;
+            transform: translateX(-50%);
+            background: #14233a;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            z-index: 20;
+        }
+
+        @media (max-width: 480px) {
+            .bar small { display: none; }
+            .item .actions { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bar">
+        <img src="assets/icons/rhemalogo.png" alt="">
+        <div>
+            <strong>Rhema staff</strong>
+            <small>Your public profile</small>
+        </div>
+        <span class="spacer"></span>
+        <a id="view-page-link" href="team.html" target="_blank" rel="noopener">My page</a>
+        <button id="logout-btn" type="button">Log out</button>
+    </div>
+
+    <main>
+        <p class="hello" id="hello">Loading…</p>
+
+        <!-- PROFILE -->
+        <details id="profile-section" open>
+            <summary>My profile</summary>
+            <div class="panel">
+                <form id="profile-form">
+                    <div class="profile-top">
+                        <img class="avatar" id="profile-avatar" alt="">
+                        <div>
+                            <label for="profile-photo" style="margin-top:0;">Photo</label>
+                            <input type="file" id="profile-photo" accept="image/*">
+                            <p class="hint">A clear, square photo works best.</p>
+                        </div>
+                    </div>
+
+                    <label for="profile-name">Name</label>
+                    <input type="text" id="profile-name" maxlength="120" required>
+
+                    <label for="profile-role">Role</label>
+                    <input type="text" id="profile-role" maxlength="120" placeholder="e.g. Programmes coordinator">
+
+                    <label for="profile-bio">About you</label>
+                    <textarea id="profile-bio" maxlength="2000" placeholder="What you do at Rhema, and how long you've been with us."></textarea>
+                    <p class="hint">Shown on your public page. Leave a blank line between paragraphs.</p>
+
+                    <div class="row">
+                        <button class="btn" type="submit">Save profile</button>
+                    </div>
+                </form>
+            </div>
+        </details>
+
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/image-compress.js"></script>
+    <script src="js/staff.js"></script>
+</body>
+
+</html>

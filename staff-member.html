@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhema Foundation team</title>
+  <meta name="description" content="A member of the Rhema Foundation team in Kumasi, Ghana.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/team.css" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/rhemalogo.png" alt="">
+        <span>Rhema Foundation</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#programs">Our work</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="index.html#blogs">News</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn-solid donate-btn" href="index.html">Donate</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">&#9776;</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section member-page" id="member-page">
+    <a class="member-back" href="team.html">&larr; All of the team</a>
+
+    <article class="member" id="member" hidden>
+      <img class="member-photo" id="member-photo" alt="" width="320" height="320">
+      <div class="member-body">
+        <p class="kicker member-role" id="member-role"></p>
+        <h1 id="member-name"></h1>
+        <div class="member-bio" id="member-bio"></div>
+      </div>
+    </article>
+
+    <p class="team-empty" id="member-status">Loading…</p>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/icons/rhemalogo.png" alt="Rhema Foundation logo">
+        <p>Practical help for families in and around Kumasi.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html#about">About us</a>
+        <a href="index.html#programs">Our work</a>
+        <a href="team.html">Team</a>
+        <a href="index.html#blogs">News</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+233244466203">+233 244 466 203</a>
+        <a href="mailto:info@rhemafoundation.org">info@rhemafoundation.org</a>
+        <span>Kumasi, Ghana</span>
+      </div>
+    </div>
+    <p class="footer-legal">&copy; <span id="year">2026</span> Rhema Foundation, Kumasi.</p>
+    <div class="footer-wordmark" aria-hidden="true">RHEMA</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/team.js"></script>
+
+</body>
+
+</html>

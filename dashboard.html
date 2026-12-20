@@ -236,6 +236,12 @@
             margin: 18px 0 8px;
         }
 
+        .staff-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin: 0 0 12px;
+        }
+
         /* ================= FORMS ================= */
 
         .input-group {
@@ -736,6 +742,56 @@
             </div>
         </details>
 
+        <!-- ================= STAFF ================= -->
+        <details class="panel" id="staff-section">
+            <summary>
+                <span class="title">Staff</span>
+                <span class="badge" id="staff-badge">—</span>
+            </summary>
+            <div class="panel-body">
+
+                <details class="sub">
+                    <summary>Invite a staff member</summary>
+                    <form id="staff-invite-form">
+                        <div class="input-group">
+                            <label for="staff-email">Email</label>
+                            <input type="email" id="staff-email" required autocomplete="off">
+                        </div>
+                        <div class="input-group">
+                            <label for="staff-name">Full name</label>
+                            <input type="text" id="staff-name" maxlength="120" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="staff-role">Role</label>
+                            <input type="text" id="staff-role" maxlength="120" placeholder="e.g. Programmes coordinator">
+                        </div>
+                        <p class="staff-note">They get an email to set a password, then log in at the usual admin page. Staff can only edit their own profile on the <a href="team.html" target="_blank" rel="noopener">Team page</a>.</p>
+                        <button type="submit" class="submit-btn">Send invite</button>
+                    </form>
+                </details>
+
+                <p class="list-title">Team</p>
+                <div class="table-wrap">
+                    <table class="donations-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Page</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-list">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading staff...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
@@ -744,6 +800,7 @@
     <script src="js/image-compress.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/gallery.js"></script>
+    <script src="js/dashboard-staff.js"></script>
 
 </body>
 

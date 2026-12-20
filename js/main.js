@@ -316,6 +316,12 @@ loadTestimonials();
 // FIX: removed all inline styles that were fighting the CSS.
 // Image is now on top, content below — matches the new card layout.
 
+function escapeHtmlText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
 async function loadBlogs() {
 
   const { data, error } =
@@ -354,47 +360,26 @@ async function loadBlogs() {
 
     container.innerHTML = '';
 
-    data.forEach((blog) => {
+    // Everything from the database is escaped,
+    // and the full post is passed to the modal by index, not inline in HTML.
+    window.__blogPosts = data;
 
-      container.innerHTML += `
-
+    container.innerHTML = data.map((blog, i) => {
+      const byline = `By ${escapeHtmlText(blog.author)}`;
+      return `
         <div class="blog-card">
-
-          <img
-            loading="lazy"
-            decoding="async"
-            src="${blog.image_url}"
-            alt="${blog.title}"
-          >
-
+          <img loading="lazy" decoding="async"
+            src="${escapeHtmlText(blog.image_url)}" alt="${escapeHtmlText(blog.title)}">
           <div class="blog-content">
-
-            <h3>${blog.title.substring(0, 55)}</h3>
-
-            <p>${blog.content.substring(0, 110).trim()}…</p>
-
-            <div class="blog-author">
-              By ${blog.author}
-            </div>
-
-            <button
-              class="read-more-btn"
-              onclick='openBlogModal(
-                ${JSON.stringify(blog.title)},
-                ${JSON.stringify(blog.content)},
-                ${JSON.stringify(blog.image_url)},
-                ${JSON.stringify(blog.author)}
-              )'>
+            <h3>${escapeHtmlText((blog.title || '').substring(0, 55))}</h3>
+            <p>${escapeHtmlText((blog.content || '').substring(0, 110).trim())}…</p>
+            <div class="blog-author">${byline}</div>
+            <button class="read-more-btn" onclick="openBlogPost(${i})">
               Read the story &rarr;
             </button>
-
           </div>
-
-        </div>
-
-      `;
-
-    });
+        </div>`;
+    }).join('');
 
     container.style.opacity = '1';
 
@@ -439,8 +424,8 @@ async function loadPublicGallery() {
         <img
           loading="lazy"
           decoding="async"
-          src="${item.image_url}"
-          alt="${item.title}"
+          src="${escapeHtmlText(item.image_url)}"
+          alt="${escapeHtmlText(item.title)}"
         >
 
       </div>
@@ -459,8 +444,8 @@ async function loadPublicGallery() {
         <img
           loading="lazy"
           decoding="async"
-          src="${item.image_url}"
-          alt="${item.title}"
+          src="${escapeHtmlText(item.image_url)}"
+          alt="${escapeHtmlText(item.title)}"
         >
 
       </div>
@@ -517,7 +502,14 @@ function closeBlogModal() {
 }
 
 
+function openBlogPost(i) {
+  const blog = (window.__blogPosts || [])[i];
+  if (!blog) return;
+  openBlogModal(blog.title, blog.content, blog.image_url, blog.author);
+}
+
 window.openBlogModal = openBlogModal;
+window.openBlogPost = openBlogPost;
 window.closeBlogModal = closeBlogModal;
 
 // ================= CONTACT FORM =================
