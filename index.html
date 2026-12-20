@@ -17,6 +17,27 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rhema">
+  <!-- Loading screen for the installed app: the logo on white for about five seconds, once per launch -->
+  <style>
+    html.app-splash::after {
+      content: ""; position: fixed; inset: 0; z-index: 99999;
+      background: #fff url("/assets/icons/rhemalogo.png") center / 140px no-repeat;
+      animation: app-splash-out 5s ease forwards;
+    }
+    @keyframes app-splash-out { 0%, 92% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  </style>
+  <script>
+    (function () {
+      var app = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      try {
+        if (!app || sessionStorage.getItem('rhemaSplashShown')) return;
+        sessionStorage.setItem('rhemaSplashShown', '1');
+      } catch (e) { if (!app) return; }
+      var root = document.documentElement;
+      root.classList.add('app-splash');
+      setTimeout(function () { root.classList.remove('app-splash'); }, 5000);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rhema Foundation · Kumasi, Ghana</title>
   <meta name="description"
