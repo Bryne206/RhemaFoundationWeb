@@ -55,7 +55,7 @@
                     if (small === original) { skipped++; continue; }
 
                     const path = `${Date.now()}-${small.name}`;
-                    const up = await supabaseClient.storage.from(job.bucket).upload(path, small, { contentType: 'image/webp' });
+                    const up = await supabaseClient.storage.from(job.bucket).upload(path, small, { contentType: 'image/webp', cacheControl: '31536000' });
                     if (up.error) throw up.error;
 
                     const { data: pub } = supabaseClient.storage.from(job.bucket).getPublicUrl(path);

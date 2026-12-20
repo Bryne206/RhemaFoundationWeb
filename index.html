@@ -43,6 +43,8 @@
   <meta name="description"
     content="Rhema Foundation is a Kumasi-based non-profit supporting children and families with school support, health outreach, food and skills training.">
 
+  <link rel="preconnect" href="https://ndvqhjugadhcfoevnzjr.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://ndvqhjugadhcfoevnzjr.supabase.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
@@ -268,7 +270,13 @@
     </div>
 
     <div class="gallery-wrapper">
-      <div class="gallery-track" id="gallery-track"></div>
+      <div class="gallery-track" id="gallery-track">
+        <div class="gallery-slide skeleton"></div>
+        <div class="gallery-slide skeleton"></div>
+        <div class="gallery-slide skeleton"></div>
+        <div class="gallery-slide skeleton"></div>
+        <div class="gallery-slide skeleton"></div>
+      </div>
     </div>
 
   </section>
@@ -518,6 +526,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
   <script src="js/config.js"></script>
   <script src="js/supabase.js"></script>
+  <script src="js/preload-images.js"></script>
   <script src="js/main.js"></script>
   <script src="js/donate.js"></script>
 
