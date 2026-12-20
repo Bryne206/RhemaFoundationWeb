@@ -139,6 +139,54 @@ window.addEventListener('scroll', () => {
 });
 
 
+// ================= COUNT-UP NUMBERS =================
+// Each "So far" number counts up from 0 every time it scrolls into view.
+
+const countEls = document.querySelectorAll('.count');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function runCount(el) {
+
+  const target = +el.dataset.target;
+  const suffix = el.dataset.suffix || '';
+  const duration = 1400;
+  const start = performance.now();
+
+  cancelAnimationFrame(el._raf);
+
+  const tick = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(target * eased) + suffix;
+    if (t < 1) el._raf = requestAnimationFrame(tick);
+  };
+
+  el._raf = requestAnimationFrame(tick);
+
+}
+
+if (countEls.length && 'IntersectionObserver' in window && !reduceMotion) {
+
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const el = entry.target;
+      if (entry.isIntersecting) {
+        runCount(el);
+      } else {
+        cancelAnimationFrame(el._raf);
+        el.textContent = '0' + (el.dataset.suffix || '');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  countEls.forEach((el) => {
+    el.textContent = '0' + (el.dataset.suffix || '');
+    countObserver.observe(el);
+  });
+
+}
+
+
 // ================= FOOTER YEAR =================
 
 const yearEl = document.getElementById('year');
@@ -237,6 +285,8 @@ async function loadTestimonials() {
 
             <img
               loading="lazy"
+              decoding="async"
+              width="44" height="44"
               src="${item.image_url}"
               alt="${item.name}">
 
@@ -312,6 +362,7 @@ async function loadBlogs() {
 
           <img
             loading="lazy"
+            decoding="async"
             src="${blog.image_url}"
             alt="${blog.title}"
           >
@@ -386,6 +437,8 @@ async function loadPublicGallery() {
       <div class="gallery-slide">
 
         <img
+          loading="lazy"
+          decoding="async"
           src="${item.image_url}"
           alt="${item.title}"
         >
@@ -404,6 +457,8 @@ async function loadPublicGallery() {
       <div class="gallery-slide">
 
         <img
+          loading="lazy"
+          decoding="async"
           src="${item.image_url}"
           alt="${item.title}"
         >
