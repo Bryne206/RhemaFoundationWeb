@@ -202,6 +202,39 @@
         .item .meta { font-size: 12px; color: #667085; }
         .item .actions { display: flex; gap: 6px; flex-shrink: 0; }
 
+        .thumbs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+            gap: 8px;
+        }
+
+        .thumb {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #efe9df;
+        }
+
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .thumb button {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 26px;
+            height: 26px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(20, 35, 58, 0.8);
+            color: #fff;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .thumbs .empty { grid-column: 1 / -1; }
+
         .empty { font-size: 13px; color: #667085; padding: 8px 0; }
 
         .toast {
@@ -231,7 +264,7 @@
         <img src="assets/icons/rhemalogo.png" alt="">
         <div>
             <strong>Rhema staff</strong>
-            <small>Your public profile</small>
+            <small>Your public page</small>
         </div>
         <span class="spacer"></span>
         <a id="view-page-link" href="team.html" target="_blank" rel="noopener">My page</a>
@@ -269,6 +302,28 @@
                         <button class="btn" type="submit">Save profile</button>
                     </div>
                 </form>
+            </div>
+        </details>
+
+        <!-- PHOTOS -->
+        <details id="photos-section">
+            <summary>My photos <span class="count" id="photos-count">0</span></summary>
+            <div class="panel">
+                <form id="photo-form">
+                    <label for="photo-files">Add photos to your page</label>
+                    <input type="file" id="photo-files" accept="image/*" multiple required>
+                    <p class="hint">You can pick several at once. They're resized before upload so your page stays quick.</p>
+
+                    <label for="photo-caption">Caption (optional)</label>
+                    <input type="text" id="photo-caption" maxlength="200" placeholder="Used for every photo in this upload">
+
+                    <div class="row">
+                        <button class="btn" type="submit" id="photo-submit">Upload</button>
+                    </div>
+                </form>
+
+                <h3>On your page</h3>
+                <div class="thumbs" id="photo-list"><p class="empty">Loading…</p></div>
             </div>
         </details>
 

@@ -10,7 +10,7 @@ async function loadStaff() {
 
     const { data, error } = await supabaseClient
         .from('staff')
-        .select('user_id, slug, full_name, role_title, active, created_at')
+        .select('user_id, slug, full_name, role_title, active, created_at, like_count')
         .order('created_at', { ascending: true });
 
     if (error) {
@@ -28,7 +28,7 @@ async function loadStaff() {
 
     tbody.innerHTML = data.map((m) => `
         <tr>
-            <td>${escapeHtml(m.full_name)}</td>
+            <td>${escapeHtml(m.full_name)}${m.like_count ? `<br><small style="color:#888;">♥ ${m.like_count}</small>` : ''}</td>
             <td>${escapeHtml(m.role_title) || '<span style="color:#aaa;">—</span>'}</td>
             <td><a href="staff-member.html?s=${encodeURIComponent(m.slug)}" target="_blank" rel="noopener">View</a></td>
             <td>${m.active ? '<span class="status-badge">Active</span>' : '<span style="color:#999;font-size:12px;">Turned off</span>'}</td>

@@ -1,5 +1,5 @@
 // ================= STAFF DASHBOARD =================
-// Staff can edit their own public profile and nothing else.
+// Staff can edit their own public page (profile + photos) and nothing else.
 // The database (RLS) enforces the same limit.
 
 let me = null;            // the signed-in user's staff row
@@ -48,9 +48,10 @@ async function start() {
     }
 
     me = row;
-    $('hello').textContent = `Hi ${me.full_name.split(' ')[0]}. Keep your profile up to date. It shows on the Team page.`;
+    $('hello').textContent = `Hi ${me.full_name.split(' ')[0]}. Keep your page up to date. It shows on the Team page.`;
     $('view-page-link').href = `staff-member.html?s=${encodeURIComponent(me.slug)}`;
     fillProfile();
+    loadPhotos();
 }
 
 $('logout-btn').addEventListener('click', async () => {
@@ -103,6 +104,71 @@ $('profile-form').addEventListener('submit', async (e) => {
     fillProfile();
     toast('Profile saved.');
 });
+
+
+
+// ================= MY PHOTOS =================
+
+async function loadPhotos() {
+    const { data, error } = await supabaseClient
+        .from('staff_photos').select('id, image_url, caption')
+        .eq('staff_id', me.user_id)
+        .order('created_at', { ascending: false });
+
+    const list = $('photo-list');
+    if (error) { list.innerHTML = '<p class="empty">Could not load your photos.</p>'; return; }
+
+    $('photos-count').textContent = data.length;
+    list.innerHTML = data.length ? data.map((p) => `
+        <div class="thumb">
+            <img src="${esc(p.image_url)}" alt="${esc(p.caption)}" loading="lazy" decoding="async">
+            <button type="button" onclick="deletePhoto(${p.id}, '${encodeURIComponent(p.image_url)}')" aria-label="Delete photo">&times;</button>
+        </div>
+    `).join('') : '<p class="empty">No photos yet. Add some above.</p>';
+}
+
+$('photo-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const files = [...$('photo-files').files];
+    if (!files.length) return;
+
+    const btn = $('photo-submit');
+    const caption = $('photo-caption').value.trim();
+    btn.disabled = true;
+
+    let added = 0;
+    for (const [i, file] of files.entries()) {
+        btn.textContent = `Uploading ${i + 1} of ${files.length}…`;
+        const url = await uploadTo('staff', file);
+        if (!url) continue;
+        const { error } = await supabaseClient.from('staff_photos')
+            .insert([{ staff_id: me.user_id, image_url: url, caption }]);
+        if (error) { toast(error.message.includes('40 photos') ? 'Your page is full (40 photos).' : 'Could not save a photo.'); break; }
+        added++;
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Upload';
+    e.target.reset();
+    if (added) toast(added === 1 ? 'Photo added.' : `${added} photos added.`);
+    loadPhotos();
+});
+
+async function deletePhoto(id, encodedUrl) {
+    if (!confirm('Remove this photo from your page?')) return;
+    const { error } = await supabaseClient.from('staff_photos').delete().eq('id', id);
+    if (error) { toast('Could not delete the photo.'); return; }
+
+    // Tidy up the stored file too (best effort).
+    const url = decodeURIComponent(encodedUrl);
+    const marker = '/object/public/staff/';
+    const at = url.indexOf(marker);
+    if (at !== -1) await supabaseClient.storage.from('staff').remove([url.slice(at + marker.length)]);
+
+    loadPhotos();
+}
+
+window.deletePhoto = deletePhoto;
 
 
 start();
