@@ -217,17 +217,75 @@ h3 {
   min-height: 560px;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(90deg, rgba(14, 24, 40, 0.88) 0%, rgba(14, 24, 40, 0.6) 45%, rgba(14, 24, 40, 0.1) 100%),
-    url('../assets/images/rhemabanner.webp') center 30% / cover no-repeat;
+  overflow: hidden;
+  background: var(--ink);
   color: var(--white);
 }
 
+.hero-slides,
+.hero-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.2s ease, transform 7s ease-out;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* dark wash on the left so the text stays readable over any photo */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14, 24, 40, 0.88) 0%, rgba(14, 24, 40, 0.6) 45%, rgba(14, 24, 40, 0.1) 100%);
+}
+
 .hero-inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--wrap);
   margin: 0 auto;
   padding: 80px 24px;
+}
+
+.hero-text {
+  min-height: calc(1.2em * 3);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hero-text.is-changing {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.hero-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 36px;
+}
+
+.hero-dots button {
+  width: 28px;
+  height: 4px;
+  border: none;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-dots button[aria-selected="true"] {
+  background: var(--white);
 }
 
 .kicker {
@@ -474,10 +532,52 @@ h3 {
 
 /* ================= TESTIMONIALS ================= */
 
-.testimonial-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+.section-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.scroll-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.scroll-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.scroll-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* horizontally scrolling row of testimonials */
+.testimonial-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.testimonial-track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonial-track > * {
+  flex: 0 0 min(360px, 85%);
+  scroll-snap-align: start;
 }
 
 .testimonial-card {
@@ -826,6 +926,8 @@ h3 {
 }
 
 .footer-brand img {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   width: 64px;
   height: 64px;
   background: var(--white);
@@ -1076,7 +1178,6 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .testimonial-grid,
   .blog-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1103,7 +1204,8 @@ h3 {
   }
 
   .donate-btn {
-    padding: 9px 16px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
   }
 
   .navbar {
@@ -1135,11 +1237,12 @@ h3 {
   }
 
   .hero {
-    min-height: 480px;
-    background:
-      linear-gradient(180deg, rgba(14, 24, 40, 0.45) 0%, rgba(14, 24, 40, 0.88) 70%),
-      url('../assets/images/rhemabanner.webp') center 30% / cover no-repeat;
+    min-height: 520px;
     align-items: flex-end;
+  }
+
+  .hero::after {
+    background: linear-gradient(180deg, rgba(14, 24, 40, 0.4) 0%, rgba(14, 24, 40, 0.9) 70%);
   }
 
   .hero-inner {
@@ -1160,7 +1263,6 @@ h3 {
     gap: 16px;
   }
 
-  .testimonial-grid,
   .blog-grid {
     grid-template-columns: 1fr;
   }
@@ -1186,8 +1288,13 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .logo {
+    gap: 8px;
+    min-width: 0;
+  }
+
   .logo span {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     white-space: nowrap;
   }
 
@@ -1206,6 +1313,11 @@ h3 {
   .gallery-track,
   .skeleton {
     animation: none;
+  }
+
+  .hero-slide,
+  .hero-text {
+    transition: none;
   }
 
   .reveal {
