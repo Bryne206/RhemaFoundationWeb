@@ -10,8 +10,9 @@
 
   const DISMISS_KEY = 'rhemaInstallDismissedAt';
   const FORTNIGHT = 14 * 24 * 60 * 60 * 1000;
-  const isAdmin = document.documentElement.dataset.app === 'admin';
-  const appName = isAdmin ? 'Rhema Admin' : 'Rhema';
+  const appName = 'Rhema';
+  // remembers that this app launch began on a public page (admin pages check it)
+  try { sessionStorage.setItem('rhemaAppStarted', '1'); } catch (e) {}
 
   const standalone = () =>
     window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -83,7 +84,7 @@
     const body = mode === 'ios'
       ? `<p>Tap ${shareIcon} Share in Safari, then Add to Home Screen.</p>
          <div class="install-actions"><button type="button" class="install-no">Got it</button></div>`
-      : `<p>${isAdmin ? 'Open the dashboard straight from your home screen.' : 'Keep up with our work and give in a tap, right from your home screen.'}</p>
+      : `<p>Keep up with our work and give in a tap, right from your home screen.</p>
          <div class="install-actions">
            <button type="button" class="install-yes">Install</button>
            <button type="button" class="install-no">Not now</button>

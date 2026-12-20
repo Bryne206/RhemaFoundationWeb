@@ -1,17 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-app="admin" data-install="off">
+<html lang="en" data-install="off">
 
 <head>
 
     <meta charset="UTF-8">
     <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <link rel="manifest" href="/admin.webmanifest">
+    <script>
+      // The installed app always starts on the homepage. If it opens straight on an
+      // admin page (for example an older install made from the dashboard), go home.
+      (function () {
+        var app = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        try {
+          if (app && !sessionStorage.getItem('rhemaAppStarted')) { location.replace('/?source=app'); return; }
+          sessionStorage.setItem('rhemaAppStarted', '1');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#14233a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Rhema Admin">
+    <meta name="apple-mobile-web-app-title" content="Rhema">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
 
