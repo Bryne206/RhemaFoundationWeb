@@ -136,10 +136,10 @@ document.addEventListener('DOMContentLoaded', () => {
         max-width: 440px;
         width: 100%;
         text-align: left;
-        font-family: 'DM Sans', system-ui, sans-serif;
+        font-family: 'Poppins', sans-serif;
         color: #14233a;
       ">
-        <h2 style="font-family: 'Fraunces', Georgia, serif; font-size: 1.7rem; font-weight: 600; margin-bottom: 12px;">Thank you.</h2>
+        <h2 style="font-size: 1.7rem; font-weight: 700; margin-bottom: 12px;">Thank you.</h2>
         <p style="color: #3c4758; line-height: 1.7; margin-bottom: 8px;">
           We've received your gift of <strong>GHS ${amount}</strong>.
         </p>

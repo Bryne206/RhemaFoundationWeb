@@ -1,6 +1,6 @@
 /* =========================================================
    Rhema Foundation
-   Type: Fraunces (display) + DM Sans (text)
+   Type: Poppins throughout
    Palette: warm paper, deep navy ink, one brand blue,
    and the logo's orange used sparingly.
    ========================================================= */
@@ -22,8 +22,8 @@
   --radius-sm: 8px;
   --wrap: 1160px;
 
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* ================= BASE ================= */
@@ -64,9 +64,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .section {
@@ -219,7 +219,7 @@ h3 {
   align-items: center;
   background:
     linear-gradient(90deg, rgba(14, 24, 40, 0.88) 0%, rgba(14, 24, 40, 0.6) 45%, rgba(14, 24, 40, 0.1) 100%),
-    url('../assets/images/rhemabanner.jpg') center 30% / cover no-repeat;
+    url('../assets/images/rhemabanner.webp') center 30% / cover no-repeat;
   color: var(--white);
 }
 
@@ -290,6 +290,7 @@ h3 {
 
 .about-image img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius);
@@ -297,7 +298,8 @@ h3 {
 
 .about-lead {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
+  font-weight: 600;
   line-height: 1.4;
   margin: 24px 0 16px;
   color: var(--ink);
@@ -350,21 +352,15 @@ h3 {
 
 .program img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius-sm);
 }
 
-.program-num {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--orange);
-  letter-spacing: 0.04em;
-}
-
 .program h3 {
-  font-size: 1.3rem;
-  margin: 4px 0 8px;
+  font-size: 1.15rem;
+  margin: 2px 0 8px;
 }
 
 .program p {
@@ -411,7 +407,8 @@ h3 {
   display: block;
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3rem);
-  font-weight: 500;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
@@ -495,8 +492,8 @@ h3 {
 
 .testimonial-card > p {
   font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -709,7 +706,7 @@ h3 {
   overflow: hidden;
   background:
     linear-gradient(90deg, rgba(14, 24, 40, 0.9) 0%, rgba(14, 24, 40, 0.55) 55%, rgba(14, 24, 40, 0.15) 100%),
-    url('../assets/images/childrensmile.jpg') center 35% / cover no-repeat;
+    url('../assets/images/childrensmile.webp') center 35% / cover no-repeat;
   color: var(--white);
 }
 
@@ -839,7 +836,8 @@ h3 {
 .footer-brand p {
   margin-top: 16px;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-weight: 600;
+  font-size: 1.15rem;
   line-height: 1.35;
   color: var(--white);
   max-width: 260px;
@@ -883,6 +881,7 @@ h3 {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 22vw;
+  font-weight: 800;
   line-height: 1;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.035);
@@ -1139,7 +1138,7 @@ h3 {
     min-height: 480px;
     background:
       linear-gradient(180deg, rgba(14, 24, 40, 0.45) 0%, rgba(14, 24, 40, 0.88) 70%),
-      url('../assets/images/rhemabanner.jpg') center 30% / cover no-repeat;
+      url('../assets/images/rhemabanner.webp') center 30% / cover no-repeat;
     align-items: flex-end;
   }
 

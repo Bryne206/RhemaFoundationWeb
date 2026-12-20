@@ -49,9 +49,11 @@ galleryForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const title = document.getElementById('gallery-title').value;
-  const imageFile = document.getElementById('gallery-image').files[0];
+  const rawFile = document.getElementById('gallery-image').files[0];
 
-  if (!imageFile) return;
+  if (!rawFile) return;
+
+  const imageFile = await compressImage(rawFile);
 
   const btn = e.target.querySelector('button[type="submit"]');
   btn.textContent = 'Uploading...';

@@ -41,6 +41,7 @@ document.getElementById('logout-btn').addEventListener('click', async () => {
 // ================= UPLOAD IMAGE =================
 
 async function uploadImage(file, bucketName) {
+    file = await compressImage(file);
     const fileName = `${Date.now()}-${file.name}`;
     const { data, error } = await supabaseClient.storage
         .from(bucketName)
