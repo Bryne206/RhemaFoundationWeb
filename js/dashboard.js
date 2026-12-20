@@ -9,7 +9,7 @@ let currentImageUrl = '';
 async function checkAuth() {
     const { data } = await supabaseClient.auth.getUser();
     if (!data.user) {
-        window.location.href = 'admin.html';
+        window.location.href = 'rhema-admin.html';
         return;
     }
 
@@ -17,7 +17,7 @@ async function checkAuth() {
     const { data: isAdmin, error } = await supabaseClient.rpc('is_admin');
     if (error || !isAdmin) {
         await supabaseClient.auth.signOut();
-        window.location.href = 'admin.html?denied=1';
+        window.location.href = 'rhema-admin.html?denied=1';
     }
 }
 
@@ -34,7 +34,7 @@ checkAuth();
 
 document.getElementById('logout-btn').addEventListener('click', async () => {
     await supabaseClient.auth.signOut();
-    window.location.href = 'admin.html';
+    window.location.href = 'rhema-admin.html';
 });
 
 
