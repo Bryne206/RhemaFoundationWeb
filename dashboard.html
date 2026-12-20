@@ -378,6 +378,23 @@ ADMIN DASHBOARD
             margin: 2px;
         }
 
+        .staff-invite {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0 16px;
+            align-items: end;
+        }
+
+        .staff-invite .submit-btn {
+            margin-bottom: 20px;
+        }
+
+        .staff-note {
+            font-size: 13px;
+            color: #777;
+            margin: -6px 0 20px;
+        }
+
         .empty-state {
             text-align: center;
             padding: 40px;
@@ -519,6 +536,7 @@ ADMIN DASHBOARD
             <li><a href="#donations-section">💰 Donations</a></li>
             <li><a href="#messages-section">✉️ Messages</a></li>
             <li><a href="#gallery-section">📷 Gallery</a></li>
+            <li><a href="#staff-section">👥 Staff</a></li>
         </ul>
         <button class="logout-btn" id="logout-btn">Logout</button>
     </div>
@@ -740,6 +758,53 @@ ADMIN DASHBOARD
 
         </section>
 
+        <!-- ================= STAFF ================= -->
+        <div class="section-full" id="staff-section">
+
+            <div class="donations-header">
+                <h2>👥 Staff</h2>
+                <a class="msg-btn" href="team.html" target="_blank" rel="noopener">View team page</a>
+            </div>
+
+            <form id="staff-invite-form" class="staff-invite">
+                <div class="input-group">
+                    <label for="staff-email">Email</label>
+                    <input type="email" id="staff-email" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="staff-name">Full name</label>
+                    <input type="text" id="staff-name" maxlength="120" required>
+                </div>
+                <div class="input-group">
+                    <label for="staff-role">Role</label>
+                    <input type="text" id="staff-role" maxlength="120" placeholder="e.g. Programmes coordinator">
+                </div>
+                <button type="submit" class="submit-btn">Send invite</button>
+            </form>
+            <p class="staff-note">They get an email to set a password, then log in at the usual admin page. Staff can edit their own profile, write their own blog posts and add gallery photos. They cannot see donations, messages or testimonials.</p>
+
+            <div class="table-wrap">
+                <table class="donations-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Page</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="staff-list">
+                        <tr>
+                            <td colspan="5" class="empty-state">Loading staff...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+
 
 
     </div>
@@ -750,6 +815,7 @@ ADMIN DASHBOARD
     <script src="js/image-compress.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/gallery.js"></script>
+    <script src="js/dashboard-staff.js"></script>
 
 </body>
 

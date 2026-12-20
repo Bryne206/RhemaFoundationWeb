@@ -15,6 +15,10 @@ async function checkAuth() {
 
     // Only accounts listed in public.admins may use the dashboard.
     const { data: isAdmin, error } = await supabaseClient.rpc('is_admin');
+    if (!error && !isAdmin) {
+        const { data: role } = await supabaseClient.rpc('my_role');
+        if (role === 'staff') { window.location.href = 'staff.html'; return; }
+    }
     if (error || !isAdmin) {
         await supabaseClient.auth.signOut();
         window.location.href = 'rhema-admin.html?denied=1';
@@ -399,10 +403,10 @@ async function loadBlogs() {
 
     container.innerHTML = data.map(blog => `
         <div class="blog-item">
-            <img src="${blog.image_url}" alt="${blog.title}">
-            <h3 style="font-size:15px;margin-bottom:6px;">${blog.title}</h3>
-            <p style="font-size:13px;color:#888;margin-bottom:4px;"><strong>Author:</strong> ${blog.author}</p>
-            <p style="font-size:13px;color:#aaa;">${blog.content.substring(0, 100)}...</p>
+            <img src="${escapeHtml(blog.image_url)}" alt="${escapeHtml(blog.title)}">
+            <h3 style="font-size:15px;margin-bottom:6px;">${escapeHtml(blog.title)}</h3>
+            <p style="font-size:13px;color:#888;margin-bottom:4px;"><strong>Author:</strong> ${escapeHtml(blog.author)}</p>
+            <p style="font-size:13px;color:#aaa;">${escapeHtml((blog.content || '').substring(0, 100))}...</p>
             <div class="blog-actions">
                 <button class="edit-btn" onclick="editBlog(${blog.id})">Edit</button>
                 <button class="delete-btn" onclick="deleteBlog(${blog.id})">Delete</button>

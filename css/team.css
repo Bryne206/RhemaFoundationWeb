@@ -1,0 +1,129 @@
+/* Team list (team.html) and staff profile (staff-member.html) */
+
+.team-page h1.section-title,
+.member h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.team-card {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.team-card:hover {
+  border-color: var(--blue);
+}
+
+.team-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.photo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 1.6rem;
+}
+
+.team-card h3 {
+  font-size: 1.1rem;
+}
+
+.team-role {
+  color: var(--blue);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.team-bio {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.team-empty {
+  color: var(--muted);
+}
+
+.member-back {
+  display: inline-block;
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 0.92rem;
+  margin-bottom: 28px;
+}
+
+.member {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.member[hidden] {
+  display: none;
+}
+
+.member-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.member-photo.photo-fallback {
+  font-size: 4rem;
+}
+
+.member-role {
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+
+.member-bio {
+  margin-top: 18px;
+  color: var(--ink-soft);
+  max-width: 620px;
+}
+
+.member-bio p + p {
+  margin-top: 12px;
+}
+
+.member-posts {
+  margin-top: 64px;
+}
+
+.member-posts .section-title {
+  margin-bottom: 28px;
+}
+
+@media (max-width: 760px) {
+  .member {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .member-photo {
+    max-width: 220px;
+  }
+}

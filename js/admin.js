@@ -6,8 +6,10 @@ const resetForm = document.getElementById('reset-form');
 const errorMessage = document.getElementById('error-message');
 const infoMessage = document.getElementById('info-message');
 
-// Arriving from a password reset email: the link carries type=recovery.
-let recovering = window.location.hash.includes('type=recovery');
+// Arriving from a password reset email (type=recovery) or a staff invite
+// email (type=invite): ask for a new password before going on.
+const inviting = window.location.hash.includes('type=invite');
+let recovering = inviting || window.location.hash.includes('type=recovery');
 
 function showForm(form) {
     [loginForm, forgotForm, resetForm].forEach((f) => { f.hidden = f !== form; });
@@ -16,6 +18,25 @@ function showForm(form) {
 }
 
 if (recovering) showForm(resetForm);
+if (inviting) {
+    const heading = resetForm.querySelector('h2, h3, p');
+    if (heading) heading.textContent = 'Welcome to Rhema. Choose a password for your staff account.';
+}
+
+// Admins go to the full dashboard, staff to their own one.
+async function goToDashboard() {
+    const { data: role, error } = await supabaseClient.rpc('my_role');
+    if (error || role === 'admin') {
+        // On error, let the dashboard run its own admin check.
+        window.location.href = 'dashboard.html';
+    } else if (role === 'staff') {
+        window.location.href = 'staff.html';
+    } else {
+        await supabaseClient.auth.signOut();
+        showForm(loginForm);
+        errorMessage.innerText = 'This account does not have access.';
+    }
+}
 
 const hashParams = new URLSearchParams(window.location.hash.slice(1));
 if (hashParams.get('error_description')) {
@@ -24,7 +45,7 @@ if (hashParams.get('error_description')) {
 }
 
 if (new URLSearchParams(window.location.search).has('denied')) {
-    errorMessage.innerText = 'This account does not have admin access.';
+    errorMessage.innerText = 'This account does not have access.';
 }
 
 
@@ -40,7 +61,7 @@ supabaseClient.auth.onAuthStateChange((event) => {
 async function checkSession() {
     const { data } = await supabaseClient.auth.getSession();
     if (data.session && !recovering) {
-        window.location.href = 'dashboard.html';
+        goToDashboard();
     }
 }
 
@@ -63,7 +84,7 @@ loginForm.addEventListener('submit', async (e) => {
         return;
     }
 
-    window.location.href = 'dashboard.html';
+    goToDashboard();
 });
 
 
@@ -92,7 +113,7 @@ forgotForm.addEventListener('submit', async (e) => {
     }
 
     // Same message whether or not the email has an account.
-    infoMessage.innerText = 'If that email has an admin account, a reset link is on its way. Check your inbox and spam folder.';
+    infoMessage.innerText = 'If that email has an account, a reset link is on its way. Check your inbox and spam folder.';
 });
 
 
@@ -119,6 +140,6 @@ resetForm.addEventListener('submit', async (e) => {
 
     recovering = false;
     history.replaceState(null, '', window.location.pathname);
-    infoMessage.innerText = 'Password updated. Taking you to the dashboard...';
-    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+    infoMessage.innerText = 'Password saved. Taking you to your dashboard...';
+    setTimeout(goToDashboard, 1200);
 });
