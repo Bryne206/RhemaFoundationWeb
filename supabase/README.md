@@ -47,7 +47,7 @@ project/
 ├── supabase/
 │
 ├── index.html
-├── admin.html
+├── rhema-admin.html
 ├── dashboard.html
 └── README.md
 ```
@@ -59,7 +59,7 @@ project/
 Admins log in through:
 
 ```bash
-admin.html
+rhema-admin.html
 ```
 
 Admin authentication is managed securely with Supabase Auth.

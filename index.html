@@ -3,6 +3,12 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Password reset links can land on the homepage; send them to the admin page.
+    if (/type=recovery|error_code=/.test(location.hash)) {
+      location.replace('rhema-admin.html' + location.hash);
+    }
+  </script>
   <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
