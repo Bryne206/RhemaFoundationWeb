@@ -37,6 +37,10 @@
 }
 
 html {
+  /* stop double-tap zoom (pinch zoom still works) */
+  touch-action: manipulation;
+  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
@@ -199,16 +203,35 @@ h3 {
   gap: 8px;
 }
 
+/* hamburger that morphs into an X */
 .menu-toggle {
   display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
   background: none;
   border: none;
-  color: var(--ink);
-  font-size: 1.6rem;
   cursor: pointer;
-  padding: 4px 8px;
-  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
 }
+
+.menu-toggle span {
+  position: absolute;
+  left: 9px;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 13px; }
+.menu-toggle span:nth-child(2) { top: 19px; }
+.menu-toggle span:nth-child(3) { top: 25px; }
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { top: 19px; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { top: 19px; transform: rotate(-45deg); }
 
 /* ================= HERO ================= */
 
@@ -346,11 +369,10 @@ h3 {
   align-items: center;
 }
 
+/* show the whole photo, no cropping */
 .about-image img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
   border-radius: var(--radius);
 }
 
@@ -485,14 +507,16 @@ h3 {
 
 .gallery-wrapper {
   overflow: hidden;
-  margin: 0 -24px;
 }
 
 .gallery-track {
   display: flex;
-  gap: 14px;
   width: max-content;
-  animation: scrollGallery 60s linear infinite;
+  will-change: transform;
+}
+
+.gallery-track.is-ready {
+  animation: scrollGallery 40s linear infinite;
 }
 
 @media (hover: hover) {
@@ -503,6 +527,7 @@ h3 {
 
 .gallery-slide {
   flex-shrink: 0;
+  margin-right: 14px; /* margin, not gap, so the -50% loop lands exactly */
   width: 300px;
   height: 220px;
   border-radius: var(--radius-sm);
@@ -522,11 +547,11 @@ h3 {
 
 @keyframes scrollGallery {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -1171,7 +1196,8 @@ h3 {
   }
 
   .about-image img {
-    aspect-ratio: 16 / 10;
+    max-width: 480px;
+    margin: 0 auto;
   }
 
   .program-list {
@@ -1311,8 +1337,19 @@ h3 {
   }
 
   .gallery-track,
+  .gallery-track.is-ready,
   .skeleton {
     animation: none;
+  }
+
+  /* no auto-scroll: let people swipe through the photos instead */
+  .gallery-wrapper {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .gallery-slide {
+    scroll-snap-align: start;
   }
 
   .hero-slide,

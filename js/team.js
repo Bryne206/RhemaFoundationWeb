@@ -3,8 +3,8 @@
 const menuToggle = document.getElementById('menu-toggle');
 const navLinksMenu = document.getElementById('nav-links');
 menuToggle?.addEventListener('click', () => {
-  navLinksMenu.classList.toggle('open');
-  menuToggle.textContent = navLinksMenu.classList.contains('open') ? '✕' : '☰';
+  const open = navLinksMenu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();

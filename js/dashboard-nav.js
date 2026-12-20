@@ -21,6 +21,10 @@
         const target = document.getElementById(`${name}-section`) ? name : 'overview';
         views().forEach((v) => v.classList.toggle('is-active', v.id === `${target}-section`));
         links.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === target));
+        const active = links.find((a) => a.dataset.nav === target);
+        const crumb = document.getElementById('crumb-current');
+        if (crumb && active) crumb.textContent = active.firstChild.textContent.trim();
+        document.title = `${crumb ? crumb.textContent : 'Dashboard'} · Rhema Admin`;
         setMenu(false);
         window.scrollTo(0, 0);
     }
@@ -50,9 +54,7 @@
             const n = parseInt(unread.textContent, 10);
             const text = n > 0 ? String(n) : '';
             const nav = document.getElementById('nav-unread');
-            const quick = document.getElementById('quick-unread');
             if (nav) nav.textContent = text;
-            if (quick) quick.textContent = n > 0 ? `(${n} unread)` : '';
         };
         new MutationObserver(sync).observe(unread, { childList: true, characterData: true, subtree: true });
     }
