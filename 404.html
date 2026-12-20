@@ -37,8 +37,8 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 30px 20px;
-            overflow: hidden;
+            padding: 24px 20px;
+            overflow-x: hidden;
             position: relative;
         }
 
@@ -84,7 +84,7 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            margin-bottom: 60px;
+            margin-bottom: clamp(16px, 4vh, 36px);
             text-decoration: none;
         }
 
@@ -103,7 +103,7 @@
         /* ================= 404 NUMBER ================= */
 
         .error-number {
-            font-size: clamp(7rem, 20vw, 10rem);
+            font-size: clamp(4.5rem, min(16vw, 18vh), 8rem);
             font-weight: 800;
             line-height: 1;
             font-family: 'Poppins', sans-serif;
@@ -131,7 +131,7 @@
             height: 4px;
             background: var(--gradient);
             border-radius: 4px;
-            margin: 0 auto 30px;
+            margin: 0 auto clamp(16px, 3vh, 24px);
         }
 
         /* ================= TEXT ================= */
@@ -147,7 +147,7 @@
             font-size: 1rem;
             color: rgba(255, 255, 255, 0.6);
             line-height: 1.8;
-            margin-bottom: 40px;
+            margin-bottom: clamp(20px, 4vh, 32px);
             max-width: 420px;
             margin-left: auto;
             margin-right: auto;
