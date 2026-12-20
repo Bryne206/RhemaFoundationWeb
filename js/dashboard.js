@@ -30,6 +30,16 @@ function escapeHtml(value) {
 checkAuth();
 
 
+// Open every dropdown that wraps an element, so an edit form is visible.
+function openPanelFor(id) {
+    let el = document.getElementById(id);
+    while (el) {
+        if (el.tagName === 'DETAILS') el.open = true;
+        el = el.parentElement;
+    }
+}
+
+
 // ================= LOGOUT =================
 
 document.getElementById('logout-btn').addEventListener('click', async () => {
@@ -104,12 +114,12 @@ async function loadDonations() {
 
     if (!data || data.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No donations yet.</td></tr>`;
-        badge.textContent = 'Total Raised: GHS 0';
+        badge.textContent = 'GHS 0 raised';
         return;
     }
 
     const total = data.reduce((sum, d) => sum + Number(d.amount || 0), 0);
-    badge.textContent = `Total Raised: GHS ${total.toLocaleString()}`;
+    badge.textContent = `GHS ${total.toLocaleString()} raised`;
 
     tbody.innerHTML = data.map((d, i) => `
         <tr>
@@ -149,7 +159,7 @@ async function loadMessages() {
         return;
     }
 
-    badge.textContent = `Unread: ${data.filter((m) => !m.is_read).length}`;
+    badge.textContent = `${data.filter((m) => !m.is_read).length} unread`;
 
     if (data.length === 0) {
         tbody.innerHTML = `<tr><td colspan="4" class="empty-state">No messages yet.</td></tr>`;
@@ -306,6 +316,7 @@ async function editTestimonial(id) {
 
     document.querySelector('#testimonial-form .submit-btn').innerText = 'Update Testimonial';
 
+    openPanelFor('testimonial-form');
     document.getElementById('testimonials-section').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -432,6 +443,7 @@ async function editBlog(id) {
 
     document.querySelector('#blog-form .submit-btn').innerText = 'Update Blog';
 
+    openPanelFor('blog-form');
     document.getElementById('blogs-section').scrollIntoView({ behavior: 'smooth' });
 }
 
