@@ -11,6 +11,10 @@
 
     <title>Rhema Foundation Admin</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         html { touch-action: manipulation; }
 
@@ -18,134 +22,153 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
         }
 
         body {
+            font-family: 'Poppins', system-ui, sans-serif;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            background:
-                linear-gradient(rgba(0, 0, 0, 0.7),
-                    rgba(0, 0, 0, 0.7)),
-                url('assets/images/rhemabanner.jpg');
-
-            background-size: cover;
-            background-position: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 24px 16px;
+            background: #f8f5ef;
+            color: #14233a;
         }
 
         .login-container {
-            width: 400px;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 20px;
-            color: white;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 360px;
+            background: #fff;
+            border: 1px solid #e2dbcf;
+            border-radius: 14px;
+            padding: 26px 24px 22px;
         }
 
         .logo {
-            text-align: center;
-            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
         .logo img {
-            width: 70px;
-            margin-bottom: 10px;
+            width: 40px;
+            height: 40px;
         }
 
         .logo h1 {
-            font-size: 28px;
-            font-weight: 700;
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.2;
         }
 
         .logo p {
-            color: #cfcfcf;
-            margin-top: 5px;
-            font-size: 14px;
+            color: #667085;
+            font-size: 0.8rem;
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
         .input-group label {
             display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
+            margin-bottom: 4px;
+            font-size: 0.82rem;
+            font-weight: 500;
         }
 
         .input-group input {
             width: 100%;
-            padding: 14px;
-            border: none;
-            outline: none;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            font-size: 15px;
+            padding: 10px 12px;
+            border: 1px solid #e2dbcf;
+            border-radius: 8px;
+            background: #f8f5ef;
+            color: #14233a;
+            font: inherit;
+            font-size: 0.95rem;
         }
 
-        .input-group input::placeholder {
-            color: #ddd;
+        .input-group input:focus {
+            outline: 2px solid #1d6fd6;
+            outline-offset: -1px;
+            background: #fff;
         }
 
         .login-btn {
             width: 100%;
-            padding: 15px;
+            padding: 11px;
+            margin-top: 4px;
             border: none;
-            border-radius: 12px;
-            background: #0f7cff;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
+            border-radius: 999px;
+            background: #1d6fd6;
+            color: #fff;
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
         }
 
         .login-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(15, 124, 255, 0.4);
+            background: #1558ad;
         }
 
         .link-btn {
             display: block;
-            margin: 16px auto 0;
+            margin: 12px auto 0;
             background: none;
             border: none;
-            color: #9cc7ff;
-            font-size: 14px;
+            color: #1d6fd6;
+            font: inherit;
+            font-size: 0.85rem;
             cursor: pointer;
+        }
+
+        .link-btn:hover {
             text-decoration: underline;
         }
 
-        .info-message {
-            color: #9be7b5;
+        .info-message,
+        .error-message {
             text-align: center;
-            margin-top: 15px;
-            font-size: 14px;
+            font-size: 0.85rem;
             line-height: 1.5;
         }
 
+        .info-message:not(:empty),
+        .error-message:not(:empty) {
+            margin-top: 12px;
+        }
+
+        .info-message {
+            color: #1f8a4c;
+        }
+
+        .error-message {
+            color: #c2412d;
+        }
+
         .form-intro {
-            font-size: 14px;
+            font-size: 0.85rem;
             line-height: 1.5;
-            margin-bottom: 20px;
-            opacity: 0.85;
+            margin-bottom: 14px;
+            color: #3c4758;
+        }
+
+        .back-link {
+            font-size: 0.88rem;
+            color: #3c4758;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #1d6fd6;
         }
 
         [hidden] {
             display: none !important;
-        }
-
-        .error-message {
-            color: #ff7b7b;
-            text-align: center;
-            margin-top: 15px;
-            font-size: 14px;
         }
     </style>
 
@@ -157,8 +180,10 @@
 
         <div class="logo">
             <img src="assets/icons/rhemalogo.png" alt="">
-            <h1>Rhema Admin</h1>
-            <p>Secure Foundation Dashboard</p>
+            <div>
+                <h1>Rhema Admin</h1>
+                <p>Sign in to manage the website</p>
+            </div>
         </div>
 
         <!-- SIGN IN -->
@@ -166,17 +191,15 @@
 
             <div class="input-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" placeholder="Enter email" autocomplete="username" required>
+                <input type="email" id="email" autocomplete="username" required>
             </div>
 
             <div class="input-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
+                <input type="password" id="password" autocomplete="current-password" required>
             </div>
 
-            <button type="submit" class="login-btn">
-                Login
-            </button>
+            <button type="submit" class="login-btn">Log in</button>
 
             <button type="button" class="link-btn" id="show-forgot">Forgot password?</button>
 
@@ -189,7 +212,7 @@
 
             <div class="input-group">
                 <label for="forgot-email">Email</label>
-                <input type="email" id="forgot-email" placeholder="Enter email" autocomplete="username" required>
+                <input type="email" id="forgot-email" autocomplete="username" required>
             </div>
 
             <button type="submit" class="login-btn">Send reset link</button>
@@ -221,6 +244,8 @@
         <p class="error-message" id="error-message"></p>
 
     </div>
+
+    <a class="back-link" href="index.html">Back to website</a>
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
