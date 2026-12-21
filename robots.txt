@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /rhema-admin.html
+Disallow: /dashboard.html
+Disallow: /staff.html
+Disallow: /offline.html
+
+Sitemap: https://outreachrhemafoundation.netlify.app/sitemap.xml
