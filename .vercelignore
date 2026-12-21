@@ -1,0 +1,3 @@
+# Backend code and notes that should not be served as part of the website
+supabase/
+.gitignore
