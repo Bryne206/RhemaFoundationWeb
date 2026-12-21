@@ -5,7 +5,7 @@ A modern outreach and donation platform built for **Rhema Outreach Foundation** 
 ---
 
 ## 🔗 Live Website
-- Website: https://outreachrhemafoundation.netlify.app
+- Website: https://outreachrhemafoundation.vercel.app
 
 ---
 
