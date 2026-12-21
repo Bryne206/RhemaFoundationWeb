@@ -5,4 +5,4 @@ Disallow: /dashboard.html
 Disallow: /staff.html
 Disallow: /offline.html
 
-Sitemap: https://outreachrhemafoundation.netlify.app/sitemap.xml
+Sitemap: https://outreachrhemafoundation.vercel.app/sitemap.xml
