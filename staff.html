@@ -5,17 +5,7 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <script>
-      // The installed app always starts on the homepage. If it opens straight on an
-      // admin page (for example an older install made from the dashboard), go home.
-      (function () {
-        var app = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        try {
-          if (app && !sessionStorage.getItem('rhemaAppStarted')) { location.replace('/?source=app'); return; }
-          sessionStorage.setItem('rhemaAppStarted', '1');
-        } catch (e) {}
-      })();
-    </script>
+    <script src="js/app-start.js"></script>
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#14233a">
     <meta name="mobile-web-app-capable" content="yes">
@@ -276,7 +266,7 @@
 
     <div class="toast" id="toast" role="status"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="js/vendor/supabase-2.121.0.js"></script>
     <script src="js/config.js"></script>
     <script src="js/supabase.js"></script>
     <script src="js/image-compress.js"></script>

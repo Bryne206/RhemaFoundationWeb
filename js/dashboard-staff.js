@@ -33,8 +33,8 @@ async function loadStaff() {
             <td><a href="staff-member.html?s=${encodeURIComponent(m.slug)}" target="_blank" rel="noopener">View</a></td>
             <td>${m.active ? '<span class="status-badge">Active</span>' : '<span style="color:#999;font-size:12px;">Turned off</span>'}</td>
             <td>
-                <button class="msg-btn" onclick="setStaffActive('${m.user_id}', ${!m.active})">${m.active ? 'Turn off' : 'Turn on'}</button>
-                <button class="msg-btn" onclick="removeStaff('${m.user_id}')">Remove</button>
+                <button class="msg-btn" data-action="set-staff-active" data-id="${m.user_id}" data-active="${!m.active}">${m.active ? 'Turn off' : 'Turn on'}</button>
+                <button class="msg-btn" data-action="remove-staff" data-id="${m.user_id}">Remove</button>
             </td>
         </tr>
     `).join('');
@@ -85,7 +85,9 @@ async function removeStaff(userId) {
     loadStaff();
 }
 
-window.setStaffActive = setStaffActive;
-window.removeStaff = removeStaff;
+Object.assign(siteActions, {
+    'set-staff-active': (d) => setStaffActive(d.id, d.active === 'true'),
+    'remove-staff': (d) => removeStaff(d.id)
+});
 
 loadStaff();

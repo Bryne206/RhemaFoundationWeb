@@ -141,16 +141,16 @@ document.addEventListener('DOMContentLoaded', () => {
       ">
         <h2 style="font-size: 1.7rem; font-weight: 700; margin-bottom: 12px;">Thank you.</h2>
         <p style="color: #3c4758; line-height: 1.7; margin-bottom: 8px;">
-          We've received your gift of <strong>GHS ${amount}</strong>.
+          We've received your gift of <strong>GHS ${escapeHtmlText(amount)}</strong>.
         </p>
         ${unverified ? `<p style="font-size: 0.9rem; color: #3c4758; line-height: 1.6; margin-bottom: 8px;">
           We're still confirming it with Paystack. If you don't get a receipt by email, contact us with the reference below.
         </p>` : ''}
         <p style="font-size: 0.85rem; color: #667085; margin-bottom: 24px;">
-          Reference: ${reference}
+          Reference: ${escapeHtmlText(reference)}
         </p>
         <button
-          onclick="this.closest('div').parentElement.remove()"
+          type="button" data-close
           style="
             padding: 12px 28px;
             border: none;
@@ -165,15 +165,18 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
+    modal.querySelector('[data-close]').addEventListener('click', () => modal.remove());
     document.body.appendChild(modal);
   }
 
 
-  // ================= EXPOSE GLOBALS =================
+  // ================= BUTTON ACTIONS =================
 
-  window.openDonateModal = openDonateModal;
-  window.closeDonateModal = closeDonateModal;
-  window.launchPaystack = launchPaystack;
+  Object.assign(siteActions, {
+    'open-donate': openDonateModal,
+    'close-donate': closeDonateModal,
+    'pay': launchPaystack
+  });
 
   // The app's Donate shortcut opens the homepage at #donate.
   if (location.hash === '#donate') {

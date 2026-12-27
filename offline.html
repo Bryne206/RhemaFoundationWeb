@@ -20,11 +20,12 @@
     img { width: 56px; height: 56px; }
     h1 { font-size: 1.5rem; margin: 18px 0 8px; padding-left: 12px; border-left: 4px solid #1d6fd6; }
     p { color: #667085; line-height: 1.6; margin: 0 0 22px; }
-    button {
+    .retry {
+      display: inline-block; text-decoration: none;
       font: inherit; font-weight: 600; color: #fff; background: #1d6fd6;
       border: 0; border-radius: 8px; padding: 11px 20px; cursor: pointer;
     }
-    button:hover { background: #1558ad; }
+    .retry:hover { background: #1558ad; }
   </style>
 </head>
 <body>
@@ -32,7 +33,7 @@
     <img src="/assets/icons/rhemalogo.png" alt="Rhema Foundation">
     <h1>No connection</h1>
     <p>This page needs the internet. Check your data or Wi-Fi, then try again.</p>
-    <button type="button" onclick="location.reload()">Try again</button>
+    <a class="retry" href="">Try again</a>
   </main>
 </body>
 </html>

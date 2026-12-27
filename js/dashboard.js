@@ -130,7 +130,7 @@ async function loadDonations() {
         <tr>
             <td>${i + 1}</td>
             <td>${escapeHtml(d.donor_email)}</td>
-            <td><strong>GHS ${d.amount}</strong></td>
+            <td><strong>GHS ${escapeHtml(d.amount)}</strong></td>
             <td style="font-size:12px;color:#888;">${escapeHtml(d.reference)}</td>
             <td><span class="status-badge">${escapeHtml(d.status)}</span></td>
             <td>${new Date(d.created_at).toLocaleDateString('en-GB', {
@@ -178,8 +178,8 @@ async function loadMessages() {
             <td class="message-text">${escapeHtml(m.message)}</td>
             <td style="font-size:12px;color:#888;">${new Date(m.created_at).toLocaleDateString('en-GB', dateFormat)}</td>
             <td>
-                <button class="msg-btn" onclick="toggleMessageRead(${m.id}, ${!m.is_read})">${m.is_read ? 'Mark unread' : 'Mark read'}</button>
-                <button class="msg-btn" onclick="deleteMessage(${m.id})">Delete</button>
+                <button class="msg-btn" data-action="toggle-message" data-id="${m.id}" data-read="${!m.is_read}">${m.is_read ? 'Mark unread' : 'Mark read'}</button>
+                <button class="msg-btn" data-action="delete-message" data-id="${m.id}">Delete</button>
             </td>
         </tr>
     `).join('');
@@ -200,8 +200,10 @@ async function deleteMessage(id) {
     loadMessages();
 }
 
-window.toggleMessageRead = toggleMessageRead;
-window.deleteMessage = deleteMessage;
+Object.assign(siteActions, {
+    'toggle-message': (d) => toggleMessageRead(Number(d.id), d.read === 'true'),
+    'delete-message': (d) => deleteMessage(Number(d.id))
+});
 
 loadMessages();
 
@@ -285,16 +287,16 @@ async function loadTestimonials() {
     container.innerHTML = data.map(item => `
         <div class="testimonial-item">
             <div class="testimonial-info">
-                <img src="${item.image_url}" alt="${item.name}">
+                <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}">
                 <div>
-                    <h3 style="font-size:15px;">${item.name}</h3>
-                    <p style="font-size:13px;color:#888;">${item.role}</p>
-                    <small style="color:#aaa;">${item.message.substring(0, 60)}...</small>
+                    <h3 style="font-size:15px;">${escapeHtml(item.name)}</h3>
+                    <p style="font-size:13px;color:#888;">${escapeHtml(item.role)}</p>
+                    <small style="color:#aaa;">${escapeHtml((item.message || '').substring(0, 60))}...</small>
                 </div>
             </div>
             <div class="testimonial-actions">
-                <button class="edit-btn" onclick="editTestimonial(${item.id})">Edit</button>
-                <button class="delete-btn" onclick="deleteTestimonial(${item.id})">Delete</button>
+                <button class="edit-btn" data-action="edit-testimonial" data-id="${item.id}">Edit</button>
+                <button class="delete-btn" data-action="delete-testimonial" data-id="${item.id}">Delete</button>
             </div>
         </div>
     `).join('');
@@ -420,8 +422,8 @@ async function loadBlogs() {
             <p style="font-size:13px;color:#888;margin-bottom:4px;"><strong>Author:</strong> ${escapeHtml(blog.author)}</p>
             <p style="font-size:13px;color:#aaa;">${escapeHtml((blog.content || '').substring(0, 100))}...</p>
             <div class="blog-actions">
-                <button class="edit-btn" onclick="editBlog(${blog.id})">Edit</button>
-                <button class="delete-btn" onclick="deleteBlog(${blog.id})">Delete</button>
+                <button class="edit-btn" data-action="edit-blog" data-id="${blog.id}">Edit</button>
+                <button class="delete-btn" data-action="delete-blog" data-id="${blog.id}">Delete</button>
             </div>
         </div>
     `).join('');
@@ -469,9 +471,11 @@ async function deleteBlog(id) {
 }
 
 
-// ================= GLOBAL FUNCTIONS =================
+// ================= BUTTON ACTIONS =================
 
-window.editTestimonial = editTestimonial;
-window.deleteTestimonial = deleteTestimonial;
-window.editBlog = editBlog;
-window.deleteBlog = deleteBlog;
+Object.assign(siteActions, {
+    'edit-testimonial': (d) => editTestimonial(Number(d.id)),
+    'delete-testimonial': (d) => deleteTestimonial(Number(d.id)),
+    'edit-blog': (d) => editBlog(Number(d.id)),
+    'delete-blog': (d) => deleteBlog(Number(d.id))
+});

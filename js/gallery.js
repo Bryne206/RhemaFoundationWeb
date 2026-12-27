@@ -28,7 +28,7 @@ async function loadGallery() {
       >
       <h3>${escapeHtml(item.title)}</h3>
       <button
-        onclick="deleteGallery(${item.id})"
+        data-action="delete-gallery" data-id="${item.id}"
         class="delete-btn"
       >
         🗑 Delete
@@ -115,4 +115,6 @@ async function deleteGallery(id) {
   loadGallery();
 }
 
-window.deleteGallery = deleteGallery;
+Object.assign(siteActions, {
+  'delete-gallery': (d) => deleteGallery(Number(d.id))
+});
