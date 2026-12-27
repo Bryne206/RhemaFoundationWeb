@@ -4,7 +4,7 @@
 // Site files are kept for quick repeat visits, and photos from the database
 // are kept in their own cache, capped so the phone does not fill up.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC_CACHE = `rhema-static-${VERSION}`;
 const PAGE_CACHE = `rhema-pages-${VERSION}`;
 const IMAGE_CACHE = `rhema-images-${VERSION}`;

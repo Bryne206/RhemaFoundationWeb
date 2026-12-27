@@ -1,11 +1,3 @@
-// ================= SUPABASE CHECK =================
-
-console.log(
-  "Supabase Connected:",
-  supabaseClient
-);
-
-
 // ================= MOBILE HAMBURGER MENU =================
 
 const menuToggle = document.getElementById('menu-toggle');
@@ -202,9 +194,9 @@ galleryImages.forEach((image) => {
 
       popup.classList.add('popup');
 
-      popup.innerHTML = `
-        <img loading="lazy" src="${image.src}">
-      `;
+      const photo = document.createElement('img');
+      photo.src = image.src;
+      popup.appendChild(photo);
 
       document.body.appendChild(
         popup
@@ -269,7 +261,7 @@ async function loadTestimonials() {
 
         <div class="testimonial-card reveal active">
 
-          <p>${item.message}</p>
+          <p>${escapeHtmlText(item.message)}</p>
 
           <div class="person">
 
@@ -277,12 +269,12 @@ async function loadTestimonials() {
               loading="lazy"
               decoding="async"
               width="44" height="44"
-              src="${item.image_url}"
-              alt="${item.name}">
+              src="${escapeHtmlText(item.image_url)}"
+              alt="${escapeHtmlText(item.name)}">
 
             <div>
-              <h4>${item.name}</h4>
-              <span>${item.role}</span>
+              <h4>${escapeHtmlText(item.name)}</h4>
+              <span>${escapeHtmlText(item.role)}</span>
             </div>
 
           </div>
@@ -364,7 +356,7 @@ async function loadBlogs() {
             <h3>${escapeHtmlText((blog.title || '').substring(0, 55))}</h3>
             <p>${escapeHtmlText((blog.content || '').substring(0, 110).trim())}…</p>
             <div class="blog-author">${byline}</div>
-            <button class="read-more-btn" onclick="openBlogPost(${i})">
+            <button class="read-more-btn" data-action="open-blog" data-index="${i}">
               Read the story
             </button>
           </div>
@@ -480,9 +472,10 @@ function openBlogPost(i) {
   openBlogModal(blog.title, blog.content, blog.image_url, blog.author);
 }
 
-window.openBlogModal = openBlogModal;
-window.openBlogPost = openBlogPost;
-window.closeBlogModal = closeBlogModal;
+Object.assign(siteActions, {
+  'open-blog': (d) => openBlogPost(Number(d.index)),
+  'close-blog': closeBlogModal
+});
 
 // ================= CONTACT FORM =================
 

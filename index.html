@@ -3,12 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <script>
-    // Password reset and staff invite links can land on the homepage; send them to the admin page.
-    if (/type=recovery|type=invite|error_code=/.test(location.hash)) {
-      location.replace('rhema-admin.html' + location.hash);
-    }
-  </script>
+  <script src="js/home-start.js"></script>
   <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -26,18 +21,6 @@
     }
     @keyframes app-splash-out { 0%, 92% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
   </style>
-  <script>
-    (function () {
-      var app = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      try {
-        if (!app || sessionStorage.getItem('rhemaSplashShown')) return;
-        sessionStorage.setItem('rhemaSplashShown', '1');
-      } catch (e) { if (!app) return; }
-      var root = document.documentElement;
-      root.classList.add('app-splash');
-      setTimeout(function () { root.classList.remove('app-splash'); }, 5000);
-    })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rhema Foundation · Kumasi, Ghana</title>
   <meta name="description"
@@ -102,7 +85,7 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="btn btn-solid donate-btn" onclick="openDonateModal()">Donate</button>
+        <button class="btn btn-solid donate-btn" data-action="open-donate">Donate</button>
         <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
       </div>
     </nav>
@@ -141,7 +124,7 @@
       </p>
 
       <div class="hero-buttons">
-        <button class="btn btn-solid" onclick="openDonateModal()">Give to Rhema</button>
+        <button class="btn btn-solid" data-action="open-donate">Give to Rhema</button>
         <a class="btn btn-ghost" href="#programs">See what we do</a>
       </div>
 
@@ -386,7 +369,7 @@
 
     <div class="blog-modal" id="blog-modal">
       <div class="blog-modal-content">
-        <button class="close-modal" onclick="closeBlogModal()" aria-label="Close">&times;</button>
+        <button class="close-modal" data-action="close-blog" aria-label="Close">&times;</button>
         <img id="modal-image" src="" alt="">
         <h2 id="modal-title"></h2>
         <p class="modal-author" id="modal-author"></p>
@@ -407,7 +390,7 @@
           Every gift, big or small, goes toward the next school drive, health day or
           food delivery.
         </p>
-        <button class="btn btn-light" onclick="openDonateModal()">Make a donation</button>
+        <button class="btn btn-light" data-action="open-donate">Make a donation</button>
       </div>
     </div>
   </section>
@@ -466,7 +449,7 @@
 
     <div class="donate-modal-content">
 
-      <button class="donate-close" onclick="closeDonateModal()" aria-label="Close">&times;</button>
+      <button class="donate-close" data-action="close-donate" aria-label="Close">&times;</button>
 
       <div class="donate-header">
         <h2>Make a donation</h2>
@@ -492,7 +475,7 @@
         <input type="email" id="donor-email" placeholder="you@example.com" required>
       </div>
 
-      <button class="donate-pay-btn" onclick="launchPaystack()">Continue to payment</button>
+      <button class="donate-pay-btn" data-action="pay">Continue to payment</button>
 
       <p class="donate-secure">Card and mobile money accepted.</p>
 
@@ -517,7 +500,7 @@
         <a href="#about">About us</a>
         <a href="#programs">Our work</a>
         <a href="#blogs">News</a>
-        <a href="#" onclick="openDonateModal(); return false;">Donate</a>
+        <a href="#" data-action="open-donate">Donate</a>
       </div>
 
       <div>
@@ -543,9 +526,10 @@
   </footer>
 
   <script src="https://js.paystack.co/v1/inline.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="js/vendor/supabase-2.121.0.js"></script>
   <script src="js/config.js"></script>
   <script src="js/supabase.js"></script>
+  <script src="js/actions.js"></script>
   <script src="js/main.js"></script>
   <script src="js/donate.js"></script>
 
