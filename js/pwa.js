@@ -125,6 +125,11 @@
   }
 })();
 
+// iPhone Safari ignores the "no zoom" page setting, so stop its pinch gesture here.
+['gesturestart', 'gesturechange'].forEach((type) => {
+  document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+});
+
 // Pull down to refresh inside the installed app on phones. Browsers have this
 // built in, but an installed app does not, so it is added here.
 (function pullToRefresh() {

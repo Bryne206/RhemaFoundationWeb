@@ -1,0 +1,27 @@
+/* Shared by every page: no visible scroll bars, and no zooming on phones. */
+
+/* Everything still scrolls by touch, wheel, trackpad and keyboard. */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  /* allow scrolling only: no pinch or double-tap zoom */
+  touch-action: pan-x pan-y;
+  /* keep text the same size when the phone is turned sideways */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* iPhones zoom into any form field with text smaller than 16px */
+@media (max-width: 900px), (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
